@@ -297,7 +297,10 @@ def C_pose(t, ph):
         rec = P(yaw=yaw_walk, brow=-20, mouth=0.15, sweat=0.7, sh_n=8, sh_f=8, out_n=14, out_f=14, el_n=-40,
                 el_f=-40, spine=-4)
         p = mix(st, rec, sm(seg(t, 16.15, 16.5)))
-        return grounded(p)
+        p = grounded(p)
+        if t < 15.92:
+            p = mix(C_pose(15.7999, ph), p, sm(seg(t, 15.8, 15.92)))
+        return p
     # ---------------- E: dönüş, tepinme x2, çelme, düşüş
     if t < 19.25:
         yaw_back = -18
@@ -333,6 +336,8 @@ def C_pose(t, ph):
                 p = mix(p, stp, hold)
                 if lift > 0.01:
                     p['ground'] = 1.0
+        if t < 17.02:
+            p = mix(grounded(C_pose(16.8999, ph)), grounded(p), sm(seg(t, 16.9, 17.02)))
         if 18.25 < t < 18.65:   # yumruk sallama
             f = math.sin(2 * math.pi * 6 * (t - 18.25))
             w = math.sin(math.pi * seg(t, 18.25, 18.65))
@@ -352,6 +357,8 @@ def C_pose(t, ph):
     fall['kn_f'] = lerp(30, 14, u)
     fall['neck_p'] = lerp(0, -25, u)
     if t < 19.8:
+        if t < 19.34:
+            fall = mix(C_pose(19.2499, ph), fall, sm(seg(t, 19.25, 19.34)))
         return fall
     lie = dict(fall)
     lie['pitch'] = 92; lie['hip_z'] = -0.58
@@ -538,7 +545,10 @@ def S_pose(t, ph, cpose):
         p['face'] = math.cos(math.pi * seg(t, 16.42, 16.6))
         p['sx'] = 1 + 0.45 * math.sin(math.pi * clamp01(u / 0.25)) - 0.15 * math.sin(math.pi * seg(t, 16.05, 16.3))
         p['plane'] = -18 * math.sin(math.pi * clamp01(u / 0.3)) + 10 * math.sin(math.pi * seg(t, 16.08, 16.4))
-        return grounded(p)
+        p = grounded(p)
+        if t < 15.9:
+            p = mix(S_pose(15.7999, ph, cpose), p, sm(seg(t, 15.8, 15.9)))
+        return p
     if t < 19.65:
         p = P(eyes=1, eyes_w=1.0, sh_n=-30, sh_f=-30, el_n=-100, el_f=-100, out_n=10, out_f=10, spine=-6, face=-1)
         p['eyes_w'] = lerp(0.6, 1.4, sm(seg(t, 16.75, 16.9)))
@@ -552,8 +562,8 @@ def S_pose(t, ph, cpose):
                 p['el_n'] = lerp(p['el_n'], 0, w); p['el_f'] = lerp(p['el_f'], 0, w)
         # alay dansı 17.6-18.05
         tz = sm(seg(t, 17.6, 17.7)) * (1 - sm(seg(t, 17.95, 18.05)))
-        p['plane'] += 9 * math.sin(2 * math.pi * 4 * t) * tz
-        p['sh_n'] = lerp(p['sh_n'], -160 + 25 * math.sin(2 * math.pi * 6 * t), tz)
+        p['plane'] += 9 * math.sin(2 * math.pi * 3 * t) * tz
+        p['sh_n'] = lerp(p['sh_n'], -160 + 22 * math.sin(2 * math.pi * 3 * t), tz)
         p['el_n'] = lerp(p['el_n'], -40, tz)
         p['eyes_w'] = lerp(p['eyes_w'], 0.5, tz)
         # hazırlık çömelme
@@ -591,14 +601,18 @@ def S_pose(t, ph, cpose):
         p['el_n'] = lerp(p['el_n'], -70, dust); p['el_f'] = lerp(p['el_f'], -70, dust)
         p['eyes_w'] = lerp(p['eyes_w'], 0.3, dust)
         p = flat_feet(p)
-        return grounded(p)
+        p = grounded(p)
+        if t < 19.8:
+            p = mix(S_pose(19.6499, ph, cpose), p, sm(seg(t, 19.65, 19.8)))
+        return p
     # ---- F: ıslık çalarak tek başına uzaklaşma
     wk = walk(ph, A=20, K=40, arm=0, lean=-6, toe=10, bounce=0.03)
     wk['sh_n'] = 168; wk['sh_f'] = 162; wk['el_n'] = -120; wk['el_f'] = -120   # eller ensede
     wk['out_n'] = 0; wk['out_f'] = 0
     wk['neck_p'] = -8 + 6 * math.sin(2 * math.pi * 1.7 * t)
     wk['eyes'] = 1; wk['eyes_w'] = 0.35; wk['face'] = -1
-    prev = P(eyes=1, eyes_w=0.3, sh_n=-40, sh_f=-40, el_n=-70, el_f=-70, spine=-8, face=-1)
+    prev = flat_feet(P(eyes=1, eyes_w=0.6, sh_n=20, sh_f=20, el_n=-120, el_f=-120, out_n=0, out_f=0, spine=-8,
+                       face=-1))
     p = mix(prev, wk, sm(seg(t, 21.3, 21.6)))
     return grounded(p)
 
