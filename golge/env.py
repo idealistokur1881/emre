@@ -1077,10 +1077,13 @@ def build_cafe(E, b, idx, rng):
         for k in range(3):
             ux = a + 0.35 + k * (c - a - 0.7) / 2
             cyl(G["plant"], T(COL["cup"]), (ux, 2.93, zs + 0.135), 0.05, 0.08, segs=10)
-    facade_text(G["text"], F("#FCE9B8"), "taze kahve", (x0 + 0.34 + dx - dw / 2 - ft - 0.05) / 2, 0.86, 2.984,
-                0.2, max_w=1.6, font=FONT_SERIF)
-    facade_text(G["text"], F("#FCE9B8"), "ev yapımı tatlılar", (dx + dw / 2 + ft + 0.05 + x1 - 0.34) / 2, 0.86,
-                2.984, 0.18, max_w=1.9, font=FONT_SERIF)
+    # window lettering, centred on the outer panes (clear of mullions, planters and the menu board)
+    la, lc = x0 + 0.34, dx - dw / 2 - ft - 0.05
+    ra, rc = dx + dw / 2 + ft + 0.05, x1 - 0.34
+    lp = ((la + 0.1) + ((la + lc) / 2 - 0.035)) / 2
+    rp = (((ra + rc) / 2 + 0.035) + (rc - 0.1)) / 2
+    facade_text(G["text"], F("#FCE9B8"), "taze kahve", lp, 0.98, 2.984, 0.2, max_w=1.05, font=FONT_SERIF)
+    facade_text(G["text"], F("#FCE9B8"), "ev tatlıları", rp, 0.98, 2.984, 0.2, max_w=1.05, font=FONT_SERIF)
     # striped awning, solid coral valance with lettering
     awning(G, x0 + 0.2, x1 - 0.2, coral, white, stripe=0.3, valance_mat=coral,
            text="KAFE  •  KAHVE  •  TATLI", text_mat=F(COL["awn_white"]))
