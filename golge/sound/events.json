@@ -1,0 +1,523 @@
+{
+ "duration": 26.4,
+ "events": [
+  {
+   "t": 0.0,
+   "end": 26.4,
+   "type": "ambience",
+   "gain": 0.5
+  },
+  {
+   "t": 0.156,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 0.467,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 0.779,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 1.091,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 1.402,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 1.714,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 2.026,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 2.343,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 2.628,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 2.905,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 3.183,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 3.46,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 3.738,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 3.8,
+   "end": 5.3,
+   "type": "shadow_rustle",
+   "gain": 0.55,
+   "speed": 0.4
+  },
+  {
+   "t": 4.015,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 4.293,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 4.57,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 4.848,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 5.125,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 5.4,
+   "end": 7.75,
+   "type": "pant",
+   "gain": 0.75
+  },
+  {
+   "t": 5.403,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.0
+  },
+  {
+   "t": 5.42,
+   "end": 5.62,
+   "type": "stretch",
+   "gain": 0.8
+  },
+  {
+   "t": 5.45,
+   "type": "tug",
+   "gain": 0.6
+  },
+  {
+   "t": 6.4,
+   "type": "foot_tap",
+   "gain": 0.9
+  },
+  {
+   "t": 6.75,
+   "type": "foot_tap",
+   "gain": 0.9
+  },
+  {
+   "t": 7.1,
+   "type": "foot_tap",
+   "gain": 0.9
+  },
+  {
+   "t": 7.45,
+   "type": "foot_tap",
+   "gain": 0.9
+  },
+  {
+   "t": 7.8,
+   "type": "tug",
+   "gain": 1.0
+  },
+  {
+   "t": 7.8,
+   "end": 8.0,
+   "type": "stretch",
+   "gain": 0.6
+  },
+  {
+   "t": 7.88,
+   "type": "footstep",
+   "gain": 0.8,
+   "heavy": 0.6,
+   "var": 0.3
+  },
+  {
+   "t": 8.6,
+   "type": "tug",
+   "gain": 1.0
+  },
+  {
+   "t": 8.6,
+   "end": 8.85,
+   "type": "stretch",
+   "gain": 0.7
+  },
+  {
+   "t": 8.68,
+   "type": "footstep",
+   "gain": 0.8,
+   "heavy": 0.6,
+   "var": 0.3
+  },
+  {
+   "t": 9.3,
+   "type": "tug",
+   "gain": 1.0
+  },
+  {
+   "t": 9.32,
+   "type": "pop",
+   "gain": 0.9
+  },
+  {
+   "t": 9.38,
+   "type": "footstep",
+   "gain": 0.8,
+   "heavy": 0.6,
+   "var": 0.3
+  },
+  {
+   "t": 9.45,
+   "end": 11.6,
+   "type": "shadow_rustle",
+   "gain": 1.0,
+   "speed": 0.7
+  },
+  {
+   "t": 9.587,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 9.919,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 10.251,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 10.583,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 10.915,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 11.247,
+   "type": "footstep",
+   "gain": 0.85,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.8
+  },
+  {
+   "t": 12.361,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 12.4,
+   "end": 13.1,
+   "type": "stretch",
+   "gain": 0.9
+  },
+  {
+   "t": 12.58,
+   "type": "tug",
+   "gain": 0.7
+  },
+  {
+   "t": 12.712,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 13.094,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 13.12,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 13.476,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 13.65,
+   "end": 14.75,
+   "type": "slurp",
+   "gain": 1.0,
+   "ahh": true
+  },
+  {
+   "t": 13.858,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 14.24,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 14.622,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 15.0,
+   "end": 15.4,
+   "type": "stretch",
+   "gain": 0.6
+  },
+  {
+   "t": 15.004,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 15.386,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 15.45,
+   "type": "boing",
+   "gain": 0.5
+  },
+  {
+   "t": 15.768,
+   "type": "footstep",
+   "gain": 0.8,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.6
+  },
+  {
+   "t": 15.8,
+   "type": "boing",
+   "gain": 1.0
+  },
+  {
+   "t": 15.82,
+   "end": 16.25,
+   "type": "shadow_rustle",
+   "gain": 0.7,
+   "speed": 1.0
+  },
+  {
+   "t": 16.144,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.2
+  },
+  {
+   "t": 17.22,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.5
+  },
+  {
+   "t": 17.4,
+   "type": "dodge",
+   "gain": 0.9
+  },
+  {
+   "t": 17.5,
+   "type": "stomp",
+   "gain": 1.0
+  },
+  {
+   "t": 17.861,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": -0.12,
+   "var": 0.35,
+   "heavy": 0.5
+  },
+  {
+   "t": 18.08,
+   "type": "dodge",
+   "gain": 0.9
+  },
+  {
+   "t": 18.2,
+   "type": "stomp",
+   "gain": 1.0
+  },
+  {
+   "t": 18.55,
+   "type": "peel",
+   "gain": 1.0
+  },
+  {
+   "t": 19.044,
+   "type": "footstep",
+   "gain": 1.0,
+   "pan": 0.12,
+   "var": 0.35,
+   "heavy": 0.5
+  },
+  {
+   "t": 19.22,
+   "type": "trip",
+   "gain": 1.0
+  },
+  {
+   "t": 19.8,
+   "type": "fall",
+   "gain": 1.0,
+   "stars": true
+  },
+  {
+   "t": 20.45,
+   "type": "snap",
+   "gain": 0.9
+  },
+  {
+   "t": 21.45,
+   "end": 26.4,
+   "type": "whistle",
+   "gain": 0.9,
+   "recede": true,
+   "pan": 0.1,
+   "pan_end": 0.85
+  }
+ ]
+}
