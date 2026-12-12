@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "blender": "./tools/start-blender.sh"
   },
   "dependencies": {
     "three": "^0.187.0"

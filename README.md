@@ -25,14 +25,13 @@ uv tool install mcp-for-blender   # kurulum / yeniden kurulum
 uvx mcp-for-blender --help        # komutlar
 ```
 
-Çalışması için Blender'ın **sunucunun koştuğu makinede** açık olması ve
-addon'un kurulu/etkin olması gerekir (varsayılan soket: `localhost:9876`):
+Bulut ortamında Blender 4.0 (apt), Xvfb ve addon setup script ile kurulur.
+Blender'ı sanal ekranda açıp MCP soketini (`localhost:9876`) başlatmak için:
 
 ```bash
-uvx mcp-for-blender setup
+npm run blender   # = ./tools/start-blender.sh
 ```
 
-Blender bulunmayan bir ortamda sunucu başlar ama "Failed to connect to Blender"
-hatası verir — bu beklenen davranıştır.
+Kendi bilgisayarınızda kullanmak için orada `uvx mcp-for-blender setup` çalıştırın.
 
 Kaynak kopyası `mcp-for-blender/` klasöründedir (git'e dahil edilmez).
