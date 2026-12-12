@@ -2,3 +2,6 @@ three.js/
 node_modules/
 dist/
 mcp-for-blender/
+.venv/
+kaynak/
+__pycache__/

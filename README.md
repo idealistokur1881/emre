@@ -35,3 +35,22 @@ npm run blender   # = ./tools/start-blender.sh
 Kendi bilgisayarınızda kullanmak için orada `uvx mcp-for-blender setup` çalıştırın.
 
 Kaynak kopyası `mcp-for-blender/` klasöründedir (git'e dahil edilmez).
+
+## librosa (ses analizi)
+
+[librosa](https://github.com/librosa/librosa) (1.0.1) ve matplotlib, `uv` ile
+`pyproject.toml` / `uv.lock` üzerinden kuruludur.
+
+```bash
+uv sync                        # bağımlılıklar (.venv)
+uv run python script.py        # librosa ile çalıştırma
+```
+
+mp4/mp3 gibi dosyaları önce ffmpeg ile wav'a çevirmek en güvenilir yoldur:
+
+```bash
+ffmpeg -i video/ahmed.mp4 -vn -ac 1 -ar 22050 ahmed.wav
+```
+
+Kaynak kopyası `kaynak/librosa/` altındadır (git'e dahil edilmez). Kök dizinde
+`librosa/` adlı bir klasör tutmayın: `import librosa` kurulu paket yerine onu yükler.

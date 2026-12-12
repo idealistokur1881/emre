@@ -1,0 +1,12 @@
+[project]
+name = "emre"
+version = "1.0.0"
+description = "Ses analizi (librosa) çalışma alanı"
+requires-python = ">=3.10"
+dependencies = [
+    "librosa>=0.11",
+    "matplotlib>=3.10.9",
+]
+
+[tool.uv]
+package = false
