@@ -1,0 +1,67 @@
+{
+  "baslik": "Kalbimden Geçiyor",
+  "seri": "AMEL KAPIYI ÇALAR",
+  "format": { "w": 1080, "h": 1920, "fps": 30 },
+  "kaynak": {
+    "kisa": "Müslim, Birr 33",
+    "uzun": "Müslim, Birr 34 · Hadis no. 2564",
+    "lafiz_kisa": "Allah sizin bedenlerinize ve yüzlerinize değil, kalplerinize bakar.",
+    "lafiz_uzun": "Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar."
+  },
+  "oyuncular": {
+    "anne": { "voice_id": "2w5twzryiFg9VNnXphRP", "not": "Deniz - animasyon/anlatıcı, orta yaş kadın" },
+    "emre": { "voice_id": "ewguNMqv2YxaWHVlNa45", "not": "Muhittin Efecan - genç erkek, doğal" },
+    "ela":  { "voice_id": "yLicw52DLpAN2Snhr13z", "not": "Bade - genç kadın, samimi, net" },
+    "dede": { "voice_id": "mF7tIc9VLrznhGooGjaT", "not": "Seyfullah Kartal - yaşlı erkek, İstanbul" }
+  },
+  "replikler": [
+    { "id": "01_anne_esofman", "kisi": "anne",
+      "tts": "[annoyed] Bu eşofmanla mı bayramlaşmaya gideceksin sen?!",
+      "altyazi": "Bu eşofmanla mı bayramlaşmaya gideceksin sen?!" },
+
+    { "id": "02_emre_hadis", "kisi": "emre",
+      "tts": "[casually] Anne… [slowly] Allah bedenlere, şekillere bakmaz. Kalplere bakar.",
+      "altyazi": "Anne… Allah bedenlere, şekillere bakmaz. Kalplere bakar." },
+
+    { "id": "03_anne_nereden", "kisi": "anne",
+      "tts": "[flat] Bunu nereden öğrendin?",
+      "altyazi": "Bunu nereden öğrendin?" },
+
+    { "id": "04_emre_reels", "kisi": "emre",
+      "tts": "[casually] Rils'ten.",
+      "altyazi": "Reels'ten." },
+
+    { "id": "05_anne_dede", "kisi": "anne",
+      "tts": "[serious] Peki o tertemiz kalp… dedeni neden on bir aydır aramadı?",
+      "altyazi": "Peki o tertemiz kalp dedeni neden on bir aydır aramadı?" },
+
+    { "id": "06_emre_kalbimden", "kisi": "emre",
+      "tts": "[nervous] [softly] Kalbimden geçiyor ama…",
+      "altyazi": "Kalbimden geçiyor ama…" },
+
+    { "id": "07_ela_rivayet", "kisi": "ela",
+      "tts": "[flat] Abi. Müslim'de bir rivayeti daha var.",
+      "altyazi": "Abi. Müslim'de bir rivayeti daha var." },
+
+    { "id": "08_ela_lafiz", "kisi": "ela",
+      "tts": "[reading aloud] [slowly] Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize… [short pause] ve amellerinize bakar.",
+      "altyazi": "Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar." },
+
+    { "id": "09_emre_amel", "kisi": "emre",
+      "tts": "[quietly] [curious] Amel ne?",
+      "altyazi": "Amel ne?" },
+
+    { "id": "10_ela_amel", "kisi": "ela",
+      "tts": "[matter of fact] Yaptığın şey abi. [short pause] Kalbinden geçen değil.",
+      "altyazi": "Yaptığın şey abi. Kalbinden geçen değil." },
+
+    { "id": "11_emre_kapi", "kisi": "emre",
+      "tts": "[nervous] [softly] Kusura bakma dede… böyle geldim.",
+      "altyazi": "Kusura bakma dede… böyle geldim." },
+
+    { "id": "12_dede_kilik", "kisi": "dede",
+      "tts": "[warmly] Kılığa bakan kim oğlum? [chuckles] Gelmişsin ya.",
+      "altyazi": "Kılığa bakan kim oğlum? Gelmişsin ya." }
+  ],
+  "kapanis": "Niyet kalpte durur. Amel kapıyı çalar."
+}

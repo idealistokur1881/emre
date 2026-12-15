@@ -1,0 +1,644 @@
+[
+ {
+  "id": "01_anne_esofman",
+  "kisi": "anne",
+  "file": "audio/vo/01_anne_esofman.mp3",
+  "dur": 2.8,
+  "altyazi": "Bu eşofmanla mı bayramlaşmaya gideceksin sen?!",
+  "words": [
+   {
+    "text": "Bu",
+    "start": 0.08,
+    "end": 0.16,
+    "disp": "Bu"
+   },
+   {
+    "text": "eşofmanla",
+    "start": 0.24,
+    "end": 0.8,
+    "disp": "eşofmanla"
+   },
+   {
+    "text": "mı",
+    "start": 0.84,
+    "end": 0.88,
+    "disp": "mı"
+   },
+   {
+    "text": "bayramlaşmaya",
+    "start": 0.96,
+    "end": 1.6,
+    "disp": "bayramlaşmaya"
+   },
+   {
+    "text": "gideceksin",
+    "start": 1.68,
+    "end": 2.16,
+    "disp": "gideceksin"
+   },
+   {
+    "text": "sen?!",
+    "start": 2.24,
+    "end": 2.8,
+    "disp": "sen?!"
+   }
+  ],
+  "tags": [
+   {
+    "text": "[annoyed]",
+    "start": 0,
+    "end": 0.069
+   }
+  ]
+ },
+ {
+  "id": "02_emre_hadis",
+  "kisi": "emre",
+  "file": "audio/vo/02_emre_hadis.mp3",
+  "dur": 5.84,
+  "altyazi": "Anne… Allah bedenlere, şekillere bakmaz. Kalplere bakar.",
+  "words": [
+   {
+    "text": "Anne…",
+    "start": 0.464,
+    "end": 0.84,
+    "disp": "Anne…"
+   },
+   {
+    "text": "Allah",
+    "start": 1.2,
+    "end": 1.68,
+    "disp": "Allah"
+   },
+   {
+    "text": "bedenlere,",
+    "start": 2,
+    "end": 2.92,
+    "disp": "bedenlere,"
+   },
+   {
+    "text": "şekillere",
+    "start": 3.12,
+    "end": 3.6,
+    "disp": "şekillere"
+   },
+   {
+    "text": "bakmaz.",
+    "start": 3.68,
+    "end": 4.48,
+    "disp": "bakmaz."
+   },
+   {
+    "text": "Kalplere",
+    "start": 4.72,
+    "end": 5.2,
+    "disp": "Kalplere"
+   },
+   {
+    "text": "bakar.",
+    "start": 5.28,
+    "end": 5.92,
+    "disp": "bakar."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[casually]",
+    "start": 0,
+    "end": 0.368
+   },
+   {
+    "text": "[slowly]",
+    "start": 1.12,
+    "end": 1.184
+   }
+  ]
+ },
+ {
+  "id": "03_anne_nereden",
+  "kisi": "anne",
+  "file": "audio/vo/03_anne_nereden.mp3",
+  "dur": 1.76,
+  "altyazi": "Bunu nereden öğrendin?",
+  "words": [
+   {
+    "text": "Bunu",
+    "start": 0.16,
+    "end": 0.32,
+    "disp": "Bunu"
+   },
+   {
+    "text": "nereden",
+    "start": 0.4,
+    "end": 0.8,
+    "disp": "nereden"
+   },
+   {
+    "text": "öğrendin?",
+    "start": 0.84,
+    "end": 1.76,
+    "disp": "öğrendin?"
+   }
+  ],
+  "tags": [
+   {
+    "text": "[flat]",
+    "start": 0,
+    "end": 0.128
+   }
+  ]
+ },
+ {
+  "id": "04_emre_reels",
+  "kisi": "emre",
+  "file": "audio/vo/04_emre_reels.mp3",
+  "dur": 1.2,
+  "altyazi": "Reels'ten.",
+  "words": [
+   {
+    "text": "Rils'ten.",
+    "start": 0.16,
+    "end": 1.04,
+    "disp": "Reels'ten."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[casually]",
+    "start": 0,
+    "end": 0.133
+   }
+  ]
+ },
+ {
+  "id": "05_anne_dede",
+  "kisi": "anne",
+  "file": "audio/vo/05_anne_dede.mp3",
+  "dur": 4.4,
+  "altyazi": "Peki o tertemiz kalp dedeni neden on bir aydır aramadı?",
+  "words": [
+   {
+    "text": "Peki",
+    "start": 0.08,
+    "end": 0.4,
+    "disp": "Peki"
+   },
+   {
+    "text": "o",
+    "start": 0.48,
+    "end": 0.56,
+    "disp": "o"
+   },
+   {
+    "text": "tertemiz",
+    "start": 0.64,
+    "end": 1.28,
+    "disp": "tertemiz"
+   },
+   {
+    "text": "kalp…",
+    "start": 1.4,
+    "end": 1.96,
+    "disp": "kalp"
+   },
+   {
+    "text": "dedeni",
+    "start": 2.24,
+    "end": 2.64,
+    "disp": "dedeni"
+   },
+   {
+    "text": "neden",
+    "start": 2.72,
+    "end": 3.04,
+    "disp": "neden"
+   },
+   {
+    "text": "on",
+    "start": 3.12,
+    "end": 3.2,
+    "disp": "on"
+   },
+   {
+    "text": "bir",
+    "start": 3.28,
+    "end": 3.36,
+    "disp": "bir"
+   },
+   {
+    "text": "aydır",
+    "start": 3.44,
+    "end": 3.68,
+    "disp": "aydır"
+   },
+   {
+    "text": "aramadı?",
+    "start": 3.8,
+    "end": 4.48,
+    "disp": "aramadı?"
+   }
+  ],
+  "tags": [
+   {
+    "text": "[serious]",
+    "start": 0,
+    "end": 0.064
+   }
+  ]
+ },
+ {
+  "id": "06_emre_kalbimden",
+  "kisi": "emre",
+  "file": "audio/vo/06_emre_kalbimden.mp3",
+  "dur": 2.16,
+  "altyazi": "Kalbimden geçiyor ama…",
+  "words": [
+   {
+    "text": "Kalbimden",
+    "start": 0.08,
+    "end": 0.72,
+    "disp": "Kalbimden"
+   },
+   {
+    "text": "geçiyor",
+    "start": 0.8,
+    "end": 1.2,
+    "disp": "geçiyor"
+   },
+   {
+    "text": "ama…",
+    "start": 1.28,
+    "end": 1.92,
+    "disp": "ama…"
+   }
+  ],
+  "tags": [
+   {
+    "text": "[nervous]",
+    "start": 0,
+    "end": 0.036
+   },
+   {
+    "text": "[softly]",
+    "start": 0.044,
+    "end": 0.073
+   }
+  ]
+ },
+ {
+  "id": "07_ela_rivayet",
+  "kisi": "ela",
+  "file": "audio/vo/07_ela_rivayet.mp3",
+  "dur": 3.44,
+  "altyazi": "Abi. Müslim'de bir rivayeti daha var.",
+  "words": [
+   {
+    "text": "Abi.",
+    "start": 0.16,
+    "end": 0.96,
+    "disp": "Abi."
+   },
+   {
+    "text": "Müslim'de",
+    "start": 1.28,
+    "end": 1.84,
+    "disp": "Müslim'de"
+   },
+   {
+    "text": "bir",
+    "start": 2.08,
+    "end": 2.16,
+    "disp": "bir"
+   },
+   {
+    "text": "rivayeti",
+    "start": 2.24,
+    "end": 2.64,
+    "disp": "rivayeti"
+   },
+   {
+    "text": "daha",
+    "start": 2.72,
+    "end": 2.96,
+    "disp": "daha"
+   },
+   {
+    "text": "var.",
+    "start": 3.12,
+    "end": 3.52,
+    "disp": "var."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[flat]",
+    "start": 0,
+    "end": 0.128
+   }
+  ]
+ },
+ {
+  "id": "08_ela_lafiz",
+  "kisi": "ela",
+  "file": "audio/vo/08_ela_lafiz.mp3",
+  "dur": 7.44,
+  "altyazi": "Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar.",
+  "words": [
+   {
+    "text": "Allah",
+    "start": 0.16,
+    "end": 0.56,
+    "disp": "Allah"
+   },
+   {
+    "text": "sizin",
+    "start": 0.72,
+    "end": 1.04,
+    "disp": "sizin"
+   },
+   {
+    "text": "suretlerinize",
+    "start": 1.12,
+    "end": 2,
+    "disp": "suretlerinize"
+   },
+   {
+    "text": "ve",
+    "start": 2.16,
+    "end": 2.24,
+    "disp": "ve"
+   },
+   {
+    "text": "mallarınıza",
+    "start": 2.32,
+    "end": 2.96,
+    "disp": "mallarınıza"
+   },
+   {
+    "text": "bakmaz;",
+    "start": 3.04,
+    "end": 3.88,
+    "disp": "bakmaz;"
+   },
+   {
+    "text": "kalplerinize…",
+    "start": 4.16,
+    "end": 5.36,
+    "disp": "kalplerinize"
+   },
+   {
+    "text": "ve",
+    "start": 5.92,
+    "end": 6,
+    "disp": "ve"
+   },
+   {
+    "text": "amellerinize",
+    "start": 6.08,
+    "end": 6.8,
+    "disp": "amellerinize"
+   },
+   {
+    "text": "bakar.",
+    "start": 6.88,
+    "end": 7.52,
+    "disp": "bakar."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[reading",
+    "start": 0,
+    "end": 0.037
+   },
+   {
+    "text": "aloud]",
+    "start": 0.049,
+    "end": 0.086
+   },
+   {
+    "text": "[slowly]",
+    "start": 0.098,
+    "end": 0.148
+   },
+   {
+    "text": "[short",
+    "start": 5.68,
+    "end": 5.84
+   },
+   {
+    "text": "pause]",
+    "start": 5.86,
+    "end": 5.9
+   }
+  ]
+ },
+ {
+  "id": "09_emre_amel",
+  "kisi": "emre",
+  "file": "audio/vo/09_emre_amel.mp3",
+  "dur": 1.04,
+  "altyazi": "Amel ne?",
+  "words": [
+   {
+    "text": "Amel",
+    "start": 0.16,
+    "end": 0.48,
+    "disp": "Amel"
+   },
+   {
+    "text": "ne?",
+    "start": 0.56,
+    "end": 1.04,
+    "disp": "ne?"
+   }
+  ],
+  "tags": [
+   {
+    "text": "[quietly]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "[curious]",
+    "start": 0.08,
+    "end": 0.14
+   }
+  ]
+ },
+ {
+  "id": "10_ela_amel",
+  "kisi": "ela",
+  "file": "audio/vo/10_ela_amel.mp3",
+  "dur": 3.52,
+  "altyazi": "Yaptığın şey abi. Kalbinden geçen değil.",
+  "words": [
+   {
+    "text": "Yaptığın",
+    "start": 0.24,
+    "end": 0.64,
+    "disp": "Yaptığın"
+   },
+   {
+    "text": "şey",
+    "start": 0.72,
+    "end": 0.88,
+    "disp": "şey"
+   },
+   {
+    "text": "abi.",
+    "start": 0.96,
+    "end": 1.38,
+    "disp": "abi."
+   },
+   {
+    "text": "Kalbinden",
+    "start": 2.08,
+    "end": 2.56,
+    "disp": "Kalbinden"
+   },
+   {
+    "text": "geçen",
+    "start": 2.64,
+    "end": 2.96,
+    "disp": "geçen"
+   },
+   {
+    "text": "değil.",
+    "start": 3.04,
+    "end": 3.6,
+    "disp": "değil."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[matter",
+    "start": 0,
+    "end": 0.103
+   },
+   {
+    "text": "fact]",
+    "start": 0.171,
+    "end": 0.217
+   },
+   {
+    "text": "[short",
+    "start": 1.4,
+    "end": 1.44
+   },
+   {
+    "text": "pause]",
+    "start": 1.68,
+    "end": 2
+   }
+  ]
+ },
+ {
+  "id": "11_emre_kapi",
+  "kisi": "emre",
+  "file": "audio/vo/11_emre_kapi.mp3",
+  "dur": 2.72,
+  "altyazi": "Kusura bakma dede… böyle geldim.",
+  "words": [
+   {
+    "text": "Kusura",
+    "start": 0.16,
+    "end": 0.48,
+    "disp": "Kusura"
+   },
+   {
+    "text": "bakma",
+    "start": 0.56,
+    "end": 0.88,
+    "disp": "bakma"
+   },
+   {
+    "text": "dede…",
+    "start": 1,
+    "end": 1.52,
+    "disp": "dede…"
+   },
+   {
+    "text": "böyle",
+    "start": 1.84,
+    "end": 2.08,
+    "disp": "böyle"
+   },
+   {
+    "text": "geldim.",
+    "start": 2.16,
+    "end": 2.8,
+    "disp": "geldim."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[nervous]",
+    "start": 0,
+    "end": 0.107
+   },
+   {
+    "text": "[softly]",
+    "start": 0.116,
+    "end": 0.151
+   }
+  ]
+ },
+ {
+  "id": "12_dede_kilik",
+  "kisi": "dede",
+  "file": "audio/vo/12_dede_kilik.mp3",
+  "dur": 3.52,
+  "altyazi": "Kılığa bakan kim oğlum? Gelmişsin ya.",
+  "words": [
+   {
+    "text": "Kılığa",
+    "start": 0.08,
+    "end": 0.4,
+    "disp": "Kılığa"
+   },
+   {
+    "text": "bakan",
+    "start": 0.48,
+    "end": 0.8,
+    "disp": "bakan"
+   },
+   {
+    "text": "kim",
+    "start": 0.92,
+    "end": 1.04,
+    "disp": "kim"
+   },
+   {
+    "text": "oğlum?",
+    "start": 1.12,
+    "end": 1.52,
+    "disp": "oğlum?"
+   },
+   {
+    "text": "Gelmişsin",
+    "start": 2.36,
+    "end": 2.96,
+    "disp": "Gelmişsin"
+   },
+   {
+    "text": "ya.",
+    "start": 3.04,
+    "end": 3.36,
+    "disp": "ya."
+   }
+  ],
+  "tags": [
+   {
+    "text": "[warmly]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "[chuckles]",
+    "start": 1.68,
+    "end": 2.32
+   }
+  ]
+ }
+]
