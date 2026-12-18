@@ -1,0 +1,4 @@
+[
+ {"name":"k1_dragon","setup":"dragon_sheet","fov":46,"cam":[0.9,1.35,4.4],"look":[0.05,1.25,0],"size":1.2,"t":2.0},
+ {"name":"k1_shadow_sil","setup":"shadow_sil","fov":30,"cam":[0,1.0,5.0],"look":[0,0.92,0]}
+]

@@ -1,0 +1,6 @@
+proje/node_modules/
+proje/out/frames/
+proje/out/sheets/*.png
+!proje/out/sheets/KAPI1_karakter_sayfasi.png
+!proje/out/sheets/golge_dogrulama.png
+!proje/out/sheets/face_contact.png
