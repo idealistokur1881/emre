@@ -72,7 +72,7 @@ export function buildComposer(renderer, scene, camera, W, H) {
   const composer = new EffectComposer(renderer);
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.62, 0.85);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.38, 0.58, 0.90);
   composer.addPass(bloom);
   const final = new ShaderPass(FinalShader);
   final.material.uniforms.tPaper.value = sharedPaperGrain();

@@ -43,7 +43,7 @@ const FLAME_FS = /* glsl */`
     vec3 col = mix(uColB, uColA, pow(core, 1.8));
     float a = core * uOpacity * flick;
     if (a < 0.004) discard;
-    gl_FragColor = vec4(col * (0.7 + 0.9 * core), a);
+    gl_FragColor = vec4(col * (0.42 + 0.46 * core), a * 0.82);
   }`;
 
 export class Lamp {
@@ -91,7 +91,7 @@ export class Lamp {
     this.group.add(this.flameGroup);
 
     // --- ışık ---
-    this.light = new THREE.PointLight(0xFF9A3C, 16.0, 0, 1.9);
+    this.light = new THREE.PointLight(0xFF9A3C, 11.0, 0, 1.9);
     this.light.castShadow = true;
     this.light.shadow.mapSize.set(2048, 2048);
     this.light.shadow.camera.near = 0.05;
@@ -118,7 +118,7 @@ export class Lamp {
     // §5: yoğunluk titremesi = 1 + 0,08·gürültü(6Hz) + 0,04·gürültü(11Hz)
     const flick = 1 + 0.08 * (vnoise(t * 6, 11) * 2 - 1) + 0.04 * (vnoise(t * 11, 23) * 2 - 1);
     this.flick = flick * this.grow * this.intensityScale;   // shader'lar için normalize
-    this.light.intensity = clamp(this.flick * 16.0, 0, 90);
+    this.light.intensity = clamp(this.flick * 11.0, 0, 55);
     // alev ucu ±1,5 cm salınır
     const sx = 0.015 * (vnoise(t * 3.1, 5) * 2 - 1);
     const sz = 0.015 * (vnoise(t * 2.7, 9) * 2 - 1);

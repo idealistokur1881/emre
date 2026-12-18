@@ -3,7 +3,7 @@ import os, re, json, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'premaster.wav'
 DST = sys.argv[2] if len(sys.argv) > 2 else 'master.wav'
-LN = 'loudnorm=I=-14:TP=-1.0:LRA=11'
+LN = 'loudnorm=I=-14:TP=-1.8:LRA=11'
 
 p1 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', SRC,
                      '-af', LN + ':print_format=json', '-f', 'null', '-'],

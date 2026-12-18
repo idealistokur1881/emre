@@ -35,11 +35,11 @@ const STAFF_FS = /* glsl */`
     vec2 f = fract(sc) - 0.5;
     float scale = 1.0 - smoothstep(0.18, 0.47, length(f * vec2(1.0, 0.75)));
     float ebru = fbm(cell * 0.6 + fbm(cell * 1.3) * 2.0);
-    vec3 scaleCol = mix(vec3(0.035, 0.03, 0.038), vec3(0.16, 0.13, 0.17), ebru * scale);
+    vec3 scaleCol = mix(vec3(0.045, 0.04, 0.05), vec3(0.26, 0.21, 0.27), ebru * scale);
     // --- ceviz ağacı damarı ---
     float ring = fbm(vec2(uv.y * 5.0, uv.x * 2.0) + fbm(vec2(uv.y * 2.0, uv.x)) * 1.6);
     float grain = 0.5 + 0.5 * sin(uv.y * 46.0 + ring * 7.5);
-    vec3 woodA = vec3(0.26, 0.16, 0.085), woodB = vec3(0.47, 0.32, 0.17);
+    vec3 woodA = vec3(0.30, 0.19, 0.095), woodB = vec3(0.54, 0.36, 0.185);
     vec3 woodCol = mix(woodA, woodB, grain * 0.75 + ring * 0.3);
     // --- karışım ---
     float m = clamp(uMorph - uBulge * 0.85, 0.0, 1.0);
@@ -52,7 +52,7 @@ const STAFF_FS = /* glsl */`
     float ndl = max(dot(normalize(vN), L), 0.0);
     float band = ndl < 0.34 ? 0.34 : (ndl < 0.68 ? 0.68 : 1.0);
     float atten = uLightI / (1.0 + 0.5 * d * d);
-    vec3 col = base * uWarm * band * (0.55 + 1.5 * atten) + base * 0.1;
+    vec3 col = base * mix(vec3(1.0), uWarm, 0.5) * band * (0.95 + 1.6 * atten) + base * 0.16;
         gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }`;
