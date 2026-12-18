@@ -36,7 +36,12 @@ try {
 }
 console.log('booted ok');
 
-const frames = framesArg.split(',').map(s => parseInt(s, 10));
+const rangeArg = arg('range', null);
+let frames;
+if (rangeArg) {
+  const [a, b] = rangeArg.split(':').map(Number);
+  frames = []; for (let i = a; i <= b; i++) frames.push(i);
+} else frames = framesArg.split(',').map(s => parseInt(s, 10));
 for (const f of frames) {
   const t0 = Date.now();
   await page.evaluate((k) => window.renderAt(k), f);
@@ -44,7 +49,7 @@ for (const f of frames) {
   const buf = await canvas.screenshot({ type: 'png' });
   const fn = path.join(outDir, `f_${String(f).padStart(5, '0')}.png`);
   fs.writeFileSync(fn, buf);
-  console.log(fn, (Date.now() - t0) + 'ms');
+  if (f % 30 === 0 || frames.length < 12) console.log(fn, (Date.now() - t0) + 'ms');
 }
 if (errs.length) console.log('--- messages ---\n' + errs.slice(0, 20).join('\n'));
 await browser.close();

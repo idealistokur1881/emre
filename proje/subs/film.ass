@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Rep,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,-1,0,0,0,100,100,0,0,1,0,4,5,40,40,40,1
+Style: Gol,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,-1,-1,0,0,100,100,0,0,1,0,4,5,40,40,40,1
+Style: Kap,DejaVu Serif,72,&H00C0DCE9,&H00C0DCE9,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,0,3,5,60,60,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.94,Rep,,0,0,0,,{\pos(540,1114)}Kahraman!
+Dialogue: 0,0:00:00.94,0:00:01.76,Rep,,0,0,0,,{\pos(540,1114)}Kahraman!
+Dialogue: 0,0:00:03.62,0:00:04.77,Gol,,0,0,0,,{\pos(540,1114)}Duydun mu?
+Dialogue: 0,0:00:04.77,0:00:07.05,Gol,,0,0,0,,{\pos(540,1114)}Bizi alkışlıyorlar.
+Dialogue: 0,0:00:07.17,0:00:09.25,Rep,,0,0,0,,{\pos(540,1114)}Bizi mi?
+Dialogue: 0,0:00:09.37,0:00:10.25,Gol,,0,0,0,,{\pos(540,1114)}O savaşı
+Dialogue: 0,0:00:10.25,0:00:11.80,Gol,,0,0,0,,{\pos(540,1114)}ben kazandım.
+Dialogue: 0,0:00:16.02,0:00:17.54,Gol,,0,0,0,,{\pos(540,1114)}Vur!
+Dialogue: 0,0:00:17.54,0:00:18.09,Gol,,0,0,0,,{\pos(540,1114)}Her öfken
+Dialogue: 0,0:00:18.09,0:00:19.62,Gol,,0,0,0,,{\pos(540,1114)}bana bir pul.
+Dialogue: 0,0:00:26.78,0:00:28.06,Gol,,0,0,0,,{\pos(540,1114)}Ben yaptım…
+Dialogue: 0,0:00:28.06,0:00:29.64,Gol,,0,0,0,,{\pos(540,1114)}ben kazandım…
+Dialogue: 0,0:00:29.64,0:00:30.33,Gol,,0,0,0,,{\pos(540,1114)}ben…
+Dialogue: 0,0:00:30.33,0:00:32.78,Gol,,0,0,0,,{\pos(540,1114)}ben…
+Dialogue: 0,0:00:44.81,0:00:47.33,Gol,,0,0,0,,{\pos(540,1114)}Beni öldüremezsin.
+Dialogue: 0,0:00:47.61,0:00:48.74,Rep,,0,0,0,,{\pos(540,1114)}Biliyorum.
+Dialogue: 0,0:00:48.74,0:00:49.16,Rep,,0,0,0,,{\pos(540,1114)}Artık bana
+Dialogue: 0,0:00:49.16,0:00:50.92,Rep,,0,0,0,,{\pos(540,1114)}asa olacaksın.
+Dialogue: 0,0:00:51.87,0:00:52.74,Rep,,0,0,0,,{\pos(540,1114)}Kahraman!
+Dialogue: 0,0:00:52.74,0:00:53.55,Rep,,0,0,0,,{\pos(540,1114)}Çık, seni bekliyoruz!
+Dialogue: 0,0:00:56.40,0:00:58.10,Kap,,0,0,0,,{\pos(540,960)}Küçük savaştan döndün.
+Dialogue: 0,0:00:58.10,0:00:59.70,Kap,,0,0,0,,{\pos(540,960)}Büyük savaş şimdi başlıyor.

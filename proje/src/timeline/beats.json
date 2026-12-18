@@ -1,0 +1,144 @@
+{
+ "fps": 30,
+ "t_door": 1.3,
+ "total_frames": 1800,
+ "lines": [
+  {
+   "id": 1,
+   "speaker": "kalabalik",
+   "t": 0.0,
+   "dur": 3.529,
+   "speech": [
+    0.08,
+    3.53
+   ],
+   "text": "KAHRAMAN! KAHRAMAN!",
+   "subs": [
+    "Kahraman!",
+    "Kahraman!"
+   ]
+  },
+  {
+   "id": 2,
+   "speaker": "golge",
+   "t": 3.6,
+   "dur": 3.548,
+   "speech": [
+    3.62,
+    6.77
+   ],
+   "text": "Duydun mu? Bizi alkışlıyorlar.",
+   "subs": [
+    "Duydun mu?",
+    "Bizi alkışlıyorlar."
+   ]
+  },
+  {
+   "id": 3,
+   "speaker": "genc",
+   "t": 7.15,
+   "dur": 2.528,
+   "speech": [
+    7.17,
+    8.97
+   ],
+   "text": "Bizi mi?",
+   "subs": [
+    "Bizi mi?"
+   ]
+  },
+  {
+   "id": 4,
+   "speaker": "golge",
+   "t": 9.35,
+   "dur": 2.914,
+   "speech": [
+    9.37,
+    11.52
+   ],
+   "text": "O savaşı ben kazandım.",
+   "subs": [
+    "O savaşı",
+    "ben kazandım."
+   ]
+  },
+  {
+   "id": 5,
+   "speaker": "golge",
+   "t": 16.0,
+   "dur": 4.297,
+   "speech": [
+    16.02,
+    19.34
+   ],
+   "text": "Vur! Her öfken bana bir pul.",
+   "subs": [
+    "Vur!",
+    "Her öfken",
+    "bana bir pul."
+   ]
+  },
+  {
+   "id": 6,
+   "speaker": "golgeler",
+   "t": 26.5,
+   "dur": 6.0,
+   "speech": [
+    26.78,
+    32.5
+   ],
+   "text": "Ben yaptım… ben kazandım… ben… ben…",
+   "subs": [
+    "Ben yaptım…",
+    "ben kazandım…",
+    "ben…",
+    "ben…"
+   ]
+  },
+  {
+   "id": 7,
+   "speaker": "golge",
+   "t": 44.8,
+   "dur": 2.741,
+   "speech": [
+    44.81,
+    47.05
+   ],
+   "text": "Beni öldüremezsin.",
+   "subs": [
+    "Beni öldüremezsin."
+   ]
+  },
+  {
+   "id": 8,
+   "speaker": "genc",
+   "t": 47.6,
+   "dur": 3.781,
+   "speech": [
+    47.61,
+    50.64
+   ],
+   "text": "Biliyorum. Artık bana asa olacaksın.",
+   "subs": [
+    "Biliyorum.",
+    "Artık bana",
+    "asa olacaksın."
+   ]
+  },
+  {
+   "id": 9,
+   "speaker": "kalabalik",
+   "t": 51.8,
+   "dur": 3.65,
+   "speech": [
+    51.87,
+    55.45
+   ],
+   "text": "Kahraman! Çık, seni bekliyoruz!",
+   "subs": [
+    "Kahraman!",
+    "Çık, seni bekliyoruz!"
+   ]
+  }
+ ]
+}

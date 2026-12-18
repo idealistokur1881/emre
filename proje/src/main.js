@@ -46,6 +46,10 @@ export async function boot(opts = {}) {
   renderer.setClearColor(0x000000, 1);
 
   const glsl = await loadGlsl();
+  const [beats, env] = await Promise.all([
+    fetch('./src/timeline/beats.json').then(r => r.json()),
+    fetch('./src/timeline/vo_envelope.json').then(r => r.json()),
+  ]);
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05040300 & 0xffffff);
@@ -119,6 +123,7 @@ export async function boot(opts = {}) {
   Object.assign(F, {
     THREE, renderer, scene, camera, projector, room, lamp, hero, twin, dragon,
     swarm, serpent, staff, post, sparks, bubbles, splash, testBall, testBallSil, glsl, w, h,
+    beats, env,
   });
 
   // ---- her kare çağrılan çekirdek ----
@@ -170,6 +175,43 @@ export async function boot(opts = {}) {
     camera.updateProjectionMatrix();
     F.renderOnce(spec.frame ?? 0);
   };
+
+  // ---- §13 HAREKET ÖLÇÜMÜ: karakter başına maske geçişi ----
+  // Ölçüm kamerası karakterin köküne sabit bağlıdır; sahne kamerasının
+  // hareketi ölçüme karışmaz.
+  const MW = 135, MH = 240;
+  const maskRT = new THREE.WebGLRenderTarget(MW, MH, { depthBuffer: true });
+  const maskCam = new THREE.PerspectiveCamera(42, MW / MH, 0.05, 20);
+  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const maskBuf = new Uint8Array(MW * MH * 4);
+  const maskScene = new THREE.Scene();
+  maskScene.background = new THREE.Color(0x000000);
+
+  F.maskOf = function (frame, who) {
+    F.director.update(frame);
+    const rig = who === 'golge' ? twin : hero;
+    const root = rig.root;
+    const holder = root.parent;
+    maskScene.add(root);                       // geçici olarak maske sahnesine al
+    maskScene.overrideMaterial = whiteMat;
+    const p = root.position;
+    maskCam.position.set(p.x + 1.55, p.y + 1.35, p.z + 1.25);
+    maskCam.lookAt(p.x, p.y + 0.90, p.z);
+    maskCam.updateProjectionMatrix(); maskCam.updateMatrixWorld(true);
+    const prevRT = renderer.getRenderTarget();
+    renderer.setRenderTarget(maskRT);
+    renderer.clear(true, true, true);
+    renderer.render(maskScene, maskCam);
+    renderer.readRenderTargetPixels(maskRT, 0, 0, MW, MH, maskBuf);
+    renderer.setRenderTarget(prevRT);
+    maskScene.overrideMaterial = null;
+    maskScene.remove(root);
+    if (holder) holder.add(root);              // yerine geri koy
+    const out = new Array(MW * MH);
+    for (let i = 0; i < MW * MH; i++) out[i] = maskBuf[i * 4] > 110 ? 1 : 0;
+    return out;
+  };
+  F.maskSize = [MW, MH];
 
   F.director = makeDirector(F);
   window.renderAt = function (frame) {

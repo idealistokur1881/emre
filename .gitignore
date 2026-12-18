@@ -4,3 +4,17 @@ proje/out/sheets/*.png
 !proje/out/sheets/KAPI1_karakter_sayfasi.png
 !proje/out/sheets/golge_dogrulama.png
 !proje/out/sheets/face_contact.png
+proje/audio/__pycache__/
+proje/audio/bus_*.wav
+proje/audio/premaster.wav
+proje/audio/master.wav
+proje/audio/kapi2_ses.wav
+proje/out/hareket_*.json
+!proje/out/sheets/g2_kadraj.png
+!proje/out/sheets/kapi2_altyazi.png
+!proje/out/sheets/6kare_150.png
+!proje/out/sheets/6kare_300.png
+proje/out/sheets/g2/
+proje/out/sheets/sw/
+proje/out/sheets/walk/
+proje/out/sheets/kapi2/

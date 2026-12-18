@@ -221,12 +221,12 @@ export function buildRoom(glsl, projector) {
   g.add(moonLight, moonLight.target);
   api.moonLight = moonLight;
 
-  const amb = new THREE.AmbientLight(0x6B4F3A, 1.15);
+  const amb = new THREE.AmbientLight(0x6B4F3A, 1.55);
   g.add(amb);
   api.amb = amb;
 
   // perde duvarından gelen sıcak sıçrama (karakterin gölge tarafı tamamen ölmesin)
-  const bounce = new THREE.PointLight(0xE8A86A, 1.6, 7, 1.4);
+  const bounce = new THREE.PointLight(0xE8A86A, 2.6, 9, 1.3);
   bounce.position.set(-0.2, 1.5, -1.25);
   g.add(bounce);
   api.bounce = bounce;

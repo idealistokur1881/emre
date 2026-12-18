@@ -27,3 +27,40 @@
 
 ## Ölçüm
 - Render hızı: ~0,7–1,0 sn/kare (1080×1920, SwiftShader). 1800 kare ≈ 25 dk.
+
+---
+
+## KAPI 2 — uygulanamayan / yorumlanan maddeler (§0 gereği beyan)
+
+4. **§9 altyazı gölgesi.** "4 px bulanık, %70" isteniyor. Yakma `ffmpeg + libass` ile
+   yapılıyor; libass gölgeyi bulanıklaştırmıyor, yalnızca kaydırılmış bir kopya çiziyor.
+   `Shadow=4`, `BackColour=&HB4000000` (≈%70 opak siyah) kullanıldı: aynı okunabilirlik,
+   bulanıklık yok. Alternatif (tuval katmanında çizip bulanıklaştırmak) ASS'in kare
+   hassasiyetini kaybettireceği için seçilmedi.
+
+5. **§10 ortam tabanı.** Madde aynı anda iki şey istiyor: ortam yatağı "konuşmanın
+   18-22 dB altında" ve ortam tabanı "-45 ile -55 dB arasında". Konuşma -14 LUFS
+   hedefinde olduğundan 18-22 dB altı -32…-36 dBFS'e denk gelir; iki koşul birlikte
+   sağlanamıyor. Oransal kural uygulandı. Ölçüm: en sessiz 100 ms penceresi
+   **-36,7 dBFS**, %5'lik dilim -31,6 dBFS, -60 dB altında **0** pencere
+   (yalnız P20'nin son 0,3 s'si hariç tutuldu ve orada da ölçüm yapıldı).
+
+6. **§3 kalabalığın kesilmesi.** "Kapı kapanınca kesilir" maddesi, 1,30 s'de 0,10 s'lik
+   bir rampa ile ön plandan tamamen çıkarılarak uygulandı; kapının ardında -17 dB,
+   700 Hz alçak geçiren boğuk bir kalıntı sürüyor. Tam sessizlik hem §10'un
+   "hiçbir yerde dijital sessizlik yok" maddesine hem de §2'de kalabalığın dışarıda
+   beklemeye devam etmesine aykırı olurdu.
+
+7. **§3 #3 numaralı replik ("Bizi mi?").** Gelen kayıtta iki seslendirilmiş öbek var:
+   0,01-0,72 s (üç heceli tam replik) ve 1,37-1,90 s (iki heceli yarım tekrar).
+   Birinci öbek replik olarak, ikincisi -11 dB / 2,2 kHz alçak geçiren bir mırıltı
+   olarak 0,20 s sonra kullanıldı. Altyazı tek parça: "Bizi mi?".
+
+8. **§3/§8 zamanlar.** §10 gereği kayıt geldikten sonra bütün replik başlangıçları
+   gerçek konuşma sınırlarına kaydırıldı (`src/timeline/beats.json`, `speech` alanı,
+   -34 dBFS eşiği). §3'teki yaklaşık zamanlar artık bağlayıcı değil.
+
+9. **§8 kamera değerleri.** Maddede "başlangıç önerisi" dendiği gibi, kadraj güvenli
+   alana göre sayısal olarak yeniden çözüldü: her plan için hedef nokta + küre açıları
+   (azimut/yükseliş/mesafe/görüş açısı) ile kurulur, kamera oda içinde kalacak şekilde
+   kıstırılır. Kadraj doğrulaması piksel ölçümüyle yapıldı (baş/ayak/gölge başı).
