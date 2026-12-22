@@ -3,7 +3,7 @@
 Ankara Kuğulu Park'ın kuğularının dört mevsimi, 96 saniyelik dikey film (1080×1920, 30 fps).
 Aynı göl, aynı kadraj: her mevsim suya değen bir şeyin (tüy, yavru, yaprak, kar tanesi) açtığı halkanın içinden doğar.
 
-Bitmiş film: [`../video/kugulu-park.mp4`](../video/kugulu-park.mp4) · altyazı: `kugulu-park.srt`
+Bitmiş film: [`../video/kugulu-park.mp4`](../video/kugulu-park.mp4) · altyazı: `../video/kugulu-park.srt` · kapak: `kapak.jpg`
 
 ## Nasıl yapıldı
 
