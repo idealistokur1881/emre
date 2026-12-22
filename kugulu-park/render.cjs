@@ -1,0 +1,9 @@
+// node render.cjs çıktı.mp4 [işçi=4] [t0 t1]  -> kareler paralel çizilir, parçalar kayıpsız birleştirilir
+const {serve,open}=require('./kare.cjs'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
+(async()=>{const [,,out,nw='4',t0='0',t1='96']=process.argv,FPS=30,F0=Math.round(t0*FPS),F1=Math.round(t1*FPS),N=+nw,tmp=out+'.parca';fs.mkdirSync(tmp,{recursive:true});
+const s=await serve(),CH=60,jobs=[];for(let f=F0;f<F1;f+=CH)jobs.push([f,Math.min(F1,f+CH)]);const all=jobs.map(j=>path.join(tmp,`p${String(j[0]).padStart(5,'0')}.mp4`));let done=0;const T=Date.now();
+const run=async()=>{const[b,p]=await open(s);while(jobs.length){const[a,z]=jobs.shift(),f=path.join(tmp,`p${String(a).padStart(5,'0')}.mp4`);if(fs.existsSync(f)){done+=z-a;continue}
+const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',FPS,'-i','-','-vf','scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','medium','-crf','15','-threads','2','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-f','mp4',f+'.tmp'],{stdio:['pipe','inherit','inherit']});
+for(let i=a;i<z;i++){const d=Buffer.from(await p.evaluate(t=>window.frame(t,.96),i/FPS),'base64');if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));done++}
+ff.stdin.end();const c=await new Promise(r=>ff.on('close',r));if(c)throw new Error('ffmpeg '+c);fs.renameSync(f+'.tmp',f);console.log(`${done}/${F1-F0} kare, ${((Date.now()-T)/1000).toFixed(0)} sn`)}await b.close()};
+await Promise.all(Array.from({length:N},run));s.close();fs.writeFileSync(path.join(tmp,'l.txt'),all.map(f=>`file '${path.resolve(f)}'`).join('\n'));execFileSync('ffmpeg',['-v','error','-y','-f','concat','-safe','0','-i',path.join(tmp,'l.txt'),'-c','copy',out]);console.log('bitti',out)})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#111"><script type=module>
+import {init,film,setCaps} from './film.js';const cv=await init();document.body.append(cv);
+try{setCaps(await (await fetch('/ses/altyazi.json')).json())}catch(e){}
+window.frame=async(t,q=.95)=>{film(t);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+window.done=1</script>
