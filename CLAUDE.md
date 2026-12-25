@@ -67,3 +67,14 @@ Kullanıcının claude.ai hesabındaki ElevenLabs bağlayıcısı kullanılır, 
 - `render_viewport_to_path` resmi verdiğin klasöre değil, Blender'ın geçici klasörüne yazar; gerçek yol cevaptadır.
 - Ölçülen hız: basit sahne, 540x960, 48 örnek, 4 çekirdek: resim başına yaklaşık 16 saniye. Videoda önce küçük ve kısa bir deneme al.
 - Blender'dan video çıkarma henüz denenmedi. `ffmpeg` kurulu; kareleri resim olarak alıp onunla birleştirebilirsin.
+
+## Boncuk Atölyesi (örüntü oyunu)
+
+`boncuk-atolyesi/` klasöründe, three.js ile. `index.html` çift tıklayınca internetsiz de açılır; `oyun.js` oyunun kendisi, `three.min.js` npm'deki three 0.186.1'den esbuild ile küçültüldü.
+
+- Hedef: MAT1.6, orta-ağır otizmli, III. kademe (lise yaşı) öğrenci. Bebeksi görünüm, puan, süre, hata sesi, çarpı işareti yok.
+- 4 basamak (iki renk, üç renk, ortadaki eksik, kendi örüntüm) x 3 zorluk (Basit, Kolay, Karmaşık). Örüntü hep 3 kez tekrar eder.
+- Basit'te ipucu başardıkça gecikir (0, 2, 4 saniye), hatada bir adım geri gelir.
+- Bileklikler ve kayıt cihazda durur; claude.ai sayfasında açıksa hesaba da yazılır (`data/users/<kimlik>`). Kayıt anahtarları `boncuk.*`, değiştirme.
+- Depo herkese açık: öğrenci adı ya da kaydı buraya yazılmaz.
+- Bulutta tarayıcı denemesi için: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.

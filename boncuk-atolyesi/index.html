@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Boncuk Atölyesi</title>
+<meta name="claude:search" content="Örüntü tamamlama oyunu. Yarım kalmış bir bileklikte sıradaki boncuk seçilir, biten bileklik vitrine asılır, sonra gerçek boncukla dizilir. Dört basamak, üç zorluk, geri çekilen ipucu, öğretmen kaydı. 3B boncuk tahtası, sakin petrol yeşili masa. Bead pattern game, AB ABC sequencing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:Lexend;src:url(lexend-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Lexend;src:url(lexend-latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:light;--desk:#1f5257;--deep:#143a3e;--paper:#f5f6f4;--ink:#14292b;--soft:#51666a;--line:#c9d1cf;--brass:#c8963c;
+  --t:max(12px,env(safe-area-inset-top,0px));--b:max(16px,env(safe-area-inset-bottom,0px));--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:#fff;font:400 16px/1.5 Lexend,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+h1{font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em}
+h2{font-weight:600;font-size:26px;line-height:1.15}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible+span{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+
+.main{background:var(--desk);color:#fff;font-weight:600;font-size:20px;padding:14px 28px;min-height:60px}
+.sub{background:#fff;color:var(--ink);font-weight:500;padding:10px 18px;border:2px solid var(--line)}
+#bar .sub,#alt .sub,#mola .sub{border-color:#fff}
+
+/* Chromium, tuvalin üstündeki tam örtücü paneli ters kırpıyor; .999 bunu önler */
+#ana,#alt{opacity:.999}
+
+/* Başlangıç */
+#baslik{position:fixed;top:calc(var(--t) + 12px);left:calc(var(--l) + 8px)}
+#ana{position:fixed;background:var(--paper);color:var(--ink);display:grid;gap:18px;align-content:center;overflow:auto;
+  right:0;top:0;bottom:0;width:min(420px,46vw);padding:24px var(--r) var(--b) 24px}
+#ana h2{font-size:17px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.steps button{background:#fff;border:2px solid var(--line);padding:12px;text-align:left;display:grid;gap:8px;font-weight:500;line-height:1.25}
+.segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.segs button{background:#fff;border:2px solid var(--line);font-weight:500;padding:8px 4px}
+[aria-pressed=true]{border-color:var(--desk)!important;background:var(--desk)!important;color:#fff}
+.dots{display:flex;gap:3px;align-items:center;height:14px}
+.dots i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c)}
+.dots i.q{background:none;border:2px dashed currentColor}
+#acik{color:var(--soft);font-size:15px;line-height:1.45;margin-top:10px;min-height:66px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .sub{flex:1}
+#ana .main{width:100%}
+
+/* Oyun çubuğu */
+#bar{position:fixed;top:0;left:0;right:0;padding:var(--t) var(--r) 0 var(--l);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+#yonerge{font-size:clamp(22px,3.2vw,30px);font-weight:600;line-height:1.15;text-align:center;text-wrap:balance}
+#cizelge{display:flex;gap:8px}
+#cizelge i{width:30px;height:30px;border-radius:50%;border:4px solid #ffffff59}
+#cizelge i.on{border-color:#fff}
+#cizelge i.ok{border-color:#fff;background:#fff}
+#bar .btns{display:flex;gap:8px;justify-content:flex-end}
+
+/* Kaplar ve vitrin üstündeki dokunma alanları */
+#kaplar button,#halkalar button{position:fixed;border-radius:50%;padding:0;touch-action:none}
+#kaplar span{position:fixed;transform:translate(-50%,0);font-weight:600;font-size:18px;pointer-events:none;transition:opacity .3s}
+#kaplar .off{opacity:.3}
+#halkalar button{touch-action:auto}
+
+/* Alt şerit: bitti, gerçek boncuk, vitrin */
+#alt{position:fixed;left:0;right:0;bottom:0;padding:18px var(--r) calc(var(--b) + 4px) var(--l);background:var(--deep);display:grid;gap:14px;justify-items:center;text-align:center}
+#alt p{max-width:34em}
+#alt .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#alt .main{background:#fff;color:var(--ink)}
+#alt .sub{background:none;color:#fff;min-height:60px}
+#malzeme{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;font-size:19px;font-weight:600}
+#malzeme span{display:flex;gap:9px;align-items:center}
+#malzeme i{width:26px;height:26px;border-radius:50%;background:var(--c)}
+
+#mola{position:fixed;inset:0;background:var(--desk);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:24px}
+#mola h2{font-size:44px}
+#mola .main{background:#fff;color:var(--ink)}
+#mola .sub{background:none;color:#fff}
+
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0b2427b8}
+dialog section{padding:16px 0;border-bottom:1px solid var(--line)}
+dialog h3{margin:0 0 8px;font-size:17px;font-weight:600}
+dialog p{color:var(--soft);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.renk{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+.renk label,.tik{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:500}
+.renk span{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.renk input{position:absolute;opacity:0}
+.renk input:checked+span{border-color:var(--desk);box-shadow:inset 0 0 0 1px var(--desk)}
+.renk i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 0 0 1px #0003}
+.tik input{width:24px;height:24px;accent-color:var(--desk);flex:none;margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--soft);font-size:14px}
+#oneri:not(:empty){background:#dfe9e6;color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px}
+#kopya{width:100%;min-height:110px;margin-top:10px;font:14px/1.4 Lexend,system-ui,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
+
+#yukle{position:fixed;inset:0;display:grid;place-content:center;background:var(--desk);font-size:22px;font-weight:600;padding:24px;text-align:center}
+
+@media(max-width:820px) and (orientation:portrait),(max-width:560px){
+  #ana{top:auto;left:0;width:auto;max-height:66%;padding:18px var(--r) var(--b) var(--l);gap:14px;align-content:start}
+  #acik{min-height:44px}
+  .steps button{padding:10px}
+  #bar{grid-template-columns:1fr auto}
+  #yonerge{grid-column:1/-1;grid-row:2;padding-top:6px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #ana{align-content:start;gap:12px;padding-top:14px}
+  #ana .main{position:sticky;bottom:0;min-height:52px;box-shadow:0 0 0 8px var(--paper)}
+  #alt{padding-top:10px;gap:8px}
+}
+@media(max-width:480px){#alt .btns{width:100%}#alt .btns button{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="yukle">Atölye hazırlanıyor</div>
+
+<h1 id="baslik" hidden>Boncuk Atölyesi</h1>
+<main id="ana" hidden>
+  <div><h2>Basamak</h2><div class="steps" id="basamak"></div></div>
+  <div><h2>Zorluk</h2><div class="segs" id="zorluk"></div><p id="acik"></p></div>
+  <button class="main" id="basla">Başla</button>
+  <div class="row"><button class="sub" id="bVitrin">Vitrin</button><button class="sub" id="bAyar">Ayarlar</button><button class="sub" id="bKayit">Kayıt</button></div>
+</main>
+
+<header id="bar" hidden>
+  <div id="cizelge" role="img"></div>
+  <p id="yonerge" role="status"></p>
+  <div class="btns"><button class="sub" id="bGeri" hidden>Geri al</button><button class="sub" id="bYardim">Yardım</button><button class="sub" id="bMola">Mola</button></div>
+</header>
+<div id="kaplar"></div>
+<div id="halkalar"></div>
+<footer id="alt" hidden></footer>
+
+<div id="mola" hidden><h2>Mola</h2><p>Hazır olunca devam et.</p><button class="main" id="bDevam">Devam</button><button class="sub" id="bCik">Ana ekran</button></div>
+
+<dialog id="ayar" aria-labelledby="ayarB">
+  <div class="head"><h2 id="ayarB">Ayarlar</h2><button class="sub" data-kapat>Kapat</button></div>
+  <section><h3>Elindeki boncuklar</h3><p>Sınıfta gerçekten olan renkleri seç. En az üç renk gerekli.</p><div class="renk" id="renkler"></div></section>
+  <section><h3>Bir turda kaç bileklik</h3><div class="segs" id="adet"></div></section>
+  <section>
+    <label class="tik"><input type="checkbox" id="sekil"> Her rengin şekli de farklı olsun</label>
+    <label class="tik"><input type="checkbox" id="ton"> Boncuk sesi</label>
+    <label class="tik"><input type="checkbox" id="konus"> Türkçe konuşma</label>
+    <p id="sesNot" hidden>Bu cihazda Türkçe ses bulunamadı. Yazılar ekranda kalır.</p>
+    <label class="tik"><input type="checkbox" id="sakin"> Hareketi azalt</label>
+  </section>
+  <section style="border:0"><h3>Vitrini boşalt</h3><p>Bütün bileklikler ve kayıt silinir. Geri alınamaz.</p><button class="sub" id="bSil" style="margin-top:10px">Vitrini boşalt</button></section>
+  <claude-share></claude-share>
+</dialog>
+
+<dialog id="kayit" aria-labelledby="kayitB">
+  <div class="head"><h2 id="kayitB">Kayıt</h2><button class="sub" data-kapat>Kapat</button></div>
+  <section style="border:0">
+    <p>Her boncuk seçimi üçe ayrılır. Yardımsız: ilk denemede, ipucu yokken doğru. İpuçlu: ipucu ya da yardımla doğru. Tekrar: önce başka boncuk denendi.</p>
+    <div class="scroll" id="tablo" style="margin-top:12px"></div>
+    <p id="oneri"></p>
+    <button class="sub" id="bKopya" style="margin-top:14px">Kaydı kopyala</button>
+    <textarea id="kopya" readonly hidden aria-label="Kayıt metni"></textarea>
+  </section>
+</dialog>
+
+<script src="three.min.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
