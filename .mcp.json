@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "bash",
+      "args": [".claude/blender-mcp/start.sh"]
+    }
+  }
+}
