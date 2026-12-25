@@ -37,6 +37,19 @@ SAHNE PROFİLİ: henüz doldurulmadı. Kullanıcı tercih belirttikçe buraya ya
   uv run --no-project --python 3.13 --with bpy==5.3.1 python sahne.py
   ```
 
+- **Animasyon becerileri:** 16 beceri, kaynak github.com/artemnovitckii/claude-animation-skills (e225238), ortak dosyaları `.claude/kit/` içinde. Blender kullanmaz, videoyu kodla çizer.
+  - 13 hazır stil, 4-5 saniyelik sessiz 1080x1920 video verir: `anthropic`, `breakdown`, `dan-koe`, `graph`, `kurzgesagt`, `low-poly`, `map-route`, `minecraft`, `minimalistic-graphics`, `ps2`, `roblox`, `sims`, `vox`.
+  - `stick-figure` ve `zach-d-films` (`zach-3d-films` aynısı) seslendirmeli uzun anlatımdır.
+
+## Animasyon becerileri: bilinmesi gerekenler
+
+- Yeni oturumda önce `bash .claude/kit/setup.sh` çalıştır (yaklaşık 11 saniye). `--voice` ekleme: indirdiği ses de kelime zamanlaması da İngilizce, Türkçe bilmiyor.
+- Türkçe anlatım için kullanıcının kendi kaydı ya da bağlıysa ElevenLabs gerekir. Bu yol henüz denenmedi.
+- Pakete göre değiştirdiklerimiz, güncellerken kaybetme: yazı tipleri ğ ş ı İ içeren sürümlerle değişti; `graph`, `map-route`, `kurzgesagt` içindeki sabit yazılar ve sayılar Türkçe; `roblox` kara tahtasına Türkçe harfler eklendi; GSAP npm'den geliyor; tarayıcı olarak `/opt/pw-browsers/chromium` kullanılıyor; HyperFrames'in kullanım verisi göndermesi kapalı.
+- `low-poly` istasyon tabelası Türkçe harf kabul etmez (IGDIR gibi yaz); alt yazısı kabul eder.
+- Önce `--snap` ile tek kare al, bak, sonra videoyu çıkar. Ölçülen: `graph` videosu 11 saniye, `minecraft` videosu 161 saniye; tek kare çoğunda 5-15 saniye, `anthropic` ve `vox` için 80-115 saniye.
+- Çıkan dosya büyük olabilir (4 saniye 33 MB); telefona göndermeden önce ffmpeg ile küçült.
+
 ## Bulutta Blender
 
 - Ekran kartı ve pencere yok: Cycles ile işlemcide render al. Ekran görüntüsü araçları ve adı `_for_cli` ile biten MCP araçları çalışmaz.
