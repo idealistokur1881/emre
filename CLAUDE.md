@@ -43,12 +43,23 @@ SAHNE PROFİLİ: henüz doldurulmadı. Kullanıcı tercih belirttikçe buraya ya
 
 ## Animasyon becerileri: bilinmesi gerekenler
 
-- Yeni oturumda önce `bash .claude/kit/setup.sh` çalıştır (yaklaşık 11 saniye). `--voice` ekleme: indirdiği ses de kelime zamanlaması da İngilizce, Türkçe bilmiyor.
-- Türkçe anlatım için kullanıcının kendi kaydı ya da bağlıysa ElevenLabs gerekir. Bu yol henüz denenmedi.
-- Pakete göre değiştirdiklerimiz, güncellerken kaybetme: yazı tipleri ğ ş ı İ içeren sürümlerle değişti; `graph`, `map-route`, `kurzgesagt` içindeki sabit yazılar ve sayılar Türkçe; `roblox` kara tahtasına Türkçe harfler eklendi; GSAP npm'den geliyor; tarayıcı olarak `/opt/pw-browsers/chromium` kullanılıyor; HyperFrames'in kullanım verisi göndermesi kapalı.
+- Yeni oturumda önce `bash .claude/kit/setup.sh` çalıştır (yaklaşık 11 saniye). Seslendirmeli iş için `--elevenlabs` ekle. `--voice` ekleme: indirdiği ses de kelime zamanlaması da İngilizce, Türkçe bilmiyor.
+- Pakete göre değiştirdiklerimiz, güncellerken kaybetme: yazı tipleri ğ ş ı İ içeren sürümlerle değişti; `graph`, `map-route`, `kurzgesagt` içindeki sabit yazılar ve sayılar Türkçe; `roblox` kara tahtasına Türkçe harfler eklendi; GSAP npm'den geliyor; tarayıcı olarak `/opt/pw-browsers/chromium` kullanılıyor; `align.py`, `words.py` ve `make.sh` ElevenLabs'in kelime saniyelerini okuyor; `stick-figure` bulanıklığı `blurred()` ile tek seferde yapılıyor; HyperFrames'in kullanım verisi göndermesi kapalı.
 - `low-poly` istasyon tabelası Türkçe harf kabul etmez (IGDIR gibi yaz); alt yazısı kabul eder.
 - Önce `--snap` ile tek kare al, bak, sonra videoyu çıkar. Ölçülen: `graph` videosu 11 saniye, `minecraft` videosu 161 saniye; tek kare çoğunda 5-15 saniye, `anthropic` ve `vox` için 80-115 saniye.
 - Çıkan dosya büyük olabilir (4 saniye 33 MB); telefona göndermeden önce ffmpeg ile küçült.
+
+## Türkçe seslendirme: ElevenLabs
+
+Kullanıcının claude.ai hesabındaki ElevenLabs bağlayıcısı kullanılır, projede anahtar tutulmaz. Bağlayıcı oturumda yoksa kullanıcıdan bağlamasını iste.
+
+1. `account_get_usage` ile krediye bak, `creative_generate_speech` ile önce `estimate_only` çalıştır. Kabaca harf başına 1 kredi. Metni kullanıcı onaylamadan uzun seslendirme üretme.
+2. Ses: `creative_list_voices`, dil `tr`. Denenen: Ahmet Samet, `eleven_v4`.
+3. Bitince `creative_get_flow_run_status` cevabındaki `media[0].words` listesini olduğu gibi `audio/vo.el.json` dosyasına yaz. Kelime saniyeleri buradan gelir, ayrıca yazıya dökme gerekmez.
+4. Sesi `fallback_download_url` adresinden indir (`elevenlabsusercontent.com` izinli adresler arasında değil).
+5. `stick-figure`: `bash .../engine/make.sh <klasör> <ses.mp3>`. Metin değiştiyse `audio/words_ref.json` dosyasını sil. `zach-d-films`: `kit/words.py` ile `audio/vo.words.json` çıkar, sonra `captions.py`.
+
+8 saniyelik seslendirmeli `stick-figure` denemesi 22 saniyede çıktı. `zach-d-films` seslendirmeli olarak baştan sona denenmedi.
 
 ## Bulutta Blender
 

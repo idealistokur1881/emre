@@ -14,7 +14,7 @@ DIR="$(cd "${1:?usage: make.sh <reel-folder> [kokoro|elevenlabs|file]}" && pwd)"
 VOICE="${2:-keep}"
 WORKERS="${WORKERS:-4}"
 PY="$KIT/.venv/bin/python"
-[ -x "$PY" ] || { echo "the voice tools aren't set up: run  bash $KIT/setup.sh --voice"; exit 1; }
+[ -x "$PY" ] || { echo "the voice tools aren't set up: run  bash $KIT/setup.sh --elevenlabs  (or --voice for the free English voice)"; exit 1; }
 export NODE_PATH="$KIT/node_modules"
 NAME="$(basename "$DIR")"
 cd "$DIR"; mkdir -p audio
@@ -27,8 +27,8 @@ case "$VOICE" in
               ffmpeg -v error -y -i audio/vo_el.mp3 -ac 1 -ar 44100 audio/vo.wav ;;
   *)          ffmpeg -v error -y -i "$VOICE" -ac 1 -ar 44100 audio/vo.wav ;;
 esac
-# trim leading/trailing silence so the hook lands on frame 1
-ffmpeg -v error -y -i audio/vo.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse" audio/vo_trim.wav && mv audio/vo_trim.wav audio/vo.wav
+# trim leading/trailing silence so the hook lands on frame 1 (not when ElevenLabs timed the words: the times would shift)
+[ -f audio/vo.el.json ] || { ffmpeg -v error -y -i audio/vo.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse" audio/vo_trim.wav && mv audio/vo_trim.wav audio/vo.wav; }
 
 echo "== aligning words to the voice"
 "$PY" "$ENGINE/tools/align.py" audio/vo.wav

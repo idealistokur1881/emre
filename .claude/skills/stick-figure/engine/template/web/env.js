@@ -8,6 +8,13 @@ function applyCam(ctx, cam, depth = 1) {
   ctx.translate(W / 2, H / 2); ctx.rotate((cam.r || 0) * depth); ctx.scale(z, z);
   ctx.translate(-(540 + (cam.x - 540) * depth), -(960 + (cam.y - 960) * depth));
 }
+// Blurs a whole layer once. Don't set ctx.filter before many draws: it blurs each one by itself, about 10 s a frame without a GPU.
+const _layer = document.createElement('canvas'); _layer.width = W; _layer.height = H;
+function blurred(ctx, px, draw) {
+  const l = _layer.getContext('2d'); l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, W, H);
+  l.save(); draw(l); l.restore();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${px}px)`; ctx.drawImage(l.canvas, 0, 0); ctx.restore();
+}
 function drawSky(ctx, top = '#3ea6ee', bot = '#c9ecfb', y0 = -400, y1 = 1100) {
   const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, top); g.addColorStop(1, bot);
   ctx.fillStyle = g; ctx.fillRect(-2000, y0 - 2000, 5080, y1 - y0 + 4000);

@@ -6,6 +6,8 @@ Needs the voice models: bash kit/setup.sh --voice. Run it with kit/.venv/bin/pyt
 
 Prints one sentence per line as word@seconds and writes <voiceover name>.words.json next to it
 (audio.m4a -> audio.words.json), a list of {"w", "s", "e"}.
+With <voiceover name>.el.json next to the sound (the words ElevenLabs returns with a voiceover) it uses those times
+and needs no models: this is the way for Turkish.
 With a script, the words are spelled as in the script; the timings still come from the audio.
 """
 import difflib
@@ -33,6 +35,19 @@ def recognizer():
         tokens=f'{d}/tokens.txt', model_type='nemo_transducer')
 
 
+def elevenlabs_words(path, dur):
+    """word starts that came with an ElevenLabs voiceover: vo.wav -> vo.el.json, a list of {"text", "start", "end"}.
+    None when there is no such file. The only way to time Turkish: the built-in recogniser knows English."""
+    p = os.path.splitext(path)[0] + '.el.json'
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8') as f:
+        ws = [w for w in json.load(f) if w.get('type', 'word') == 'word' and w['text'].strip()]
+    if not ws or not -1.5 < dur - ws[-1]['end'] < 3:
+        sys.exit(f'{p} does not belong to {path}: the last word and the end of the sound do not match')
+    return [[w['text'].strip(), float(w['start'])] for w in ws]
+
+
 def load(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
                          capture_output=True, check=True).stdout
@@ -57,7 +72,7 @@ def recognise(a):
 
 def follow_script(heard, script):
     """respell the heard words as the script has them, keeping the heard timings"""
-    norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())  # noqa: E731
+    norm = lambda w: re.sub(r'[\W_]', '', w.lower())  # noqa: E731
     sw = script.split()
     sm = difflib.SequenceMatcher(a=[norm(w) for w in sw], b=[norm(w[0]) for w in heard], autojunk=False)
     start = [None] * len(sw)
@@ -77,7 +92,7 @@ def follow_script(heard, script):
 
 def timings(path, script=None):
     a = load(path)
-    words = recognise(a)
+    words = elevenlabs_words(path, len(a) / SR) or recognise(a)
     if script:
         words = follow_script(words, script)
     dur = len(a) / SR
@@ -94,7 +109,7 @@ def main():
     path = sys.argv[1]
     script = None
     if len(sys.argv) > 2:
-        raw = open(sys.argv[2]).read()
+        raw = open(sys.argv[2], encoding='utf-8').read()
         script = ' '.join(json.loads(raw)) if sys.argv[2].endswith('.json') else raw
     ws = timings(path, script)
     out = os.path.splitext(path)[0] + '.words.json'

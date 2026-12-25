@@ -2,6 +2,7 @@
 # One-time setup for the animation skills: checks ffmpeg and Node, installs three.js + Playwright into kit/node_modules,
 # fetches GSAP and warms up HyperFrames. Safe to run again.
 #   bash kit/setup.sh            # enough for every quick skill and the two engines' pictures
+#   bash kit/setup.sh --elevenlabs   # also makes kit/.venv for voiceovers from ElevenLabs (Turkish too), no models
 #   bash kit/setup.sh --voice    # also makes kit/.venv with the free voice (Kokoro) and word timings (Parakeet), ~1 GB of models
 # Set ANIM_IPV4=1 to force IPv4 downloads (it is switched on by itself when IPv6 turns out to stall).
 set -euo pipefail
@@ -91,6 +92,13 @@ fi
 
 say "warming up HyperFrames (first run downloads it)"
 npx --yes hyperframes@0.8.34 --version >/dev/null 2>&1 || echo "warning: could not run hyperframes yet; the first render will retry"
+
+if [ "${1:-}" = "--elevenlabs" ]; then
+  # the voice and its word times come from ElevenLabs, so the sound tools only need these: no models
+  say "making kit/.venv for voiceovers from ElevenLabs"
+  [ -x "$KIT/.venv/bin/python" ] || "$PY" -m venv "$KIT/.venv"
+  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 numpy scipy soundfile
+fi
 
 if [ "${1:-}" = "--voice" ] || [ "${1:-}" = "--stick" ]; then
   # kokoro-onnx needs Python 3.10 to 3.13 (macOS's own python3 is 3.9)
