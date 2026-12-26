@@ -73,7 +73,9 @@ Kullanıcının claude.ai hesabındaki ElevenLabs bağlayıcısı kullanılır, 
 `boncuk-atolyesi/` klasöründe, three.js ile. `index.html` çift tıklayınca internetsiz de açılır; `oyun.js` oyunun kendisi, `three.min.js` npm'deki three 0.186.1'den esbuild ile küçültüldü.
 
 - Hedef: MAT1.6, orta-ağır otizmli, III. kademe (lise yaşı) öğrenci. Bebeksi görünüm, puan, süre, hata sesi, çarpı işareti yok.
-- 4 basamak (iki renk, üç renk, ortadaki eksik, kendi örüntüm) x 3 zorluk (Basit, Kolay, Karmaşık). Örüntü hep 3 kez tekrar eder.
+- 5 basamak (iki renk, üç renk, ortadaki eksik, kendi örüntüm, sipariş) x 3 zorluk (Basit, Kolay, Karmaşık). Örüntü hep 3 kez tekrar eder.
+- Sipariş: karttaki bileklik dizilir, sonra hep aynı dört adım gelir (kutuya koy, kapağı kapat, kartı tak, teslim et). Karmaşık'ta kart örüntüyü bir kez gösterir, "3 kez" yazar. Vitrine bileklik değil kart asılır, çünkü bileklik teslim edildi. Müşteri adları ayarlardan yazılır.
+- Yeni bir 3B biçim gerekirse `three.min.js` yeniden derlenmeli; içinde yalnız kullanılan parçalar var.
 - Basit'te ipucu başardıkça gecikir (0, 2, 4 saniye), hatada bir adım geri gelir.
 - Bileklikler ve kayıt cihazda durur; claude.ai sayfasında açıksa hesaba da yazılır (`data/users/<kimlik>`). Kayıt anahtarları `boncuk.*`, değiştirme.
 - Depo herkese açık: öğrenci adı ya da kaydı buraya yazılmaz.

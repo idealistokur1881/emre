@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Boncuk Atölyesi</title>
-<meta name="claude:search" content="Örüntü tamamlama oyunu. Yarım kalmış bir bileklikte sıradaki boncuk seçilir, biten bileklik vitrine asılır, sonra gerçek boncukla dizilir. Dört basamak, üç zorluk, geri çekilen ipucu, öğretmen kaydı. 3B boncuk tahtası, sakin petrol yeşili masa. Bead pattern game, AB ABC sequencing.">
+<meta name="claude:search" content="Örüntü tamamlama oyunu. Yarım kalmış bir bileklikte sıradaki boncuk seçilir, biten bileklik vitrine asılır, sonra gerçek boncukla dizilir. Sipariş kartına bakıp dizme, kutulama ve teslim adımı da var. Beş basamak, üç zorluk, geri çekilen ipucu, öğretmen kaydı. 3B boncuk tahtası, sakin petrol yeşili masa. Bead pattern game, AB ABC sequencing.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 @font-face{font-family:Lexend;src:url(lexend-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
@@ -35,6 +35,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ana h2{font-size:17px;margin-bottom:8px}
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .steps button{background:#fff;border:2px solid var(--line);padding:12px;text-align:left;display:grid;gap:8px;font-weight:500;line-height:1.25}
+.steps button:last-child{grid-column:span 2}
 .segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .segs button{background:#fff;border:2px solid var(--line);font-weight:500;padding:8px 4px}
 [aria-pressed=true]{border-color:var(--desk)!important;background:var(--desk)!important;color:#fff}
@@ -71,6 +72,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #malzeme span{display:flex;gap:9px;align-items:center}
 #malzeme i{width:26px;height:26px;border-radius:50%;background:var(--c)}
 
+.adim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(680px,100%)}
+.adim button{display:grid;justify-items:center;align-content:center;gap:4px;padding:10px 4px;min-height:84px;border:2px solid #ffffff4d;font-weight:500;font-size:16px;line-height:1.2;color:#ffffffb8;cursor:default}
+.adim svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.adim .ok{border-color:transparent;color:#fff}
+.adim [aria-current]{background:#fff;border-color:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+
 #mola{position:fixed;inset:0;background:var(--desk);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:24px}
 #mola h2{font-size:44px}
 #mola .main{background:#fff;color:var(--ink)}
@@ -95,6 +102,7 @@ th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:500;color:var(--soft);font-size:14px}
 #oneri:not(:empty){background:#dfe9e6;color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px}
+#adlar{margin-top:10px;width:100%;min-height:76px;resize:vertical;font:16px/1.4 Lexend,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
 #kopya{width:100%;min-height:110px;margin-top:10px;font:14px/1.4 Lexend,system-ui,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
 
 #yukle{position:fixed;inset:0;display:grid;place-content:center;background:var(--desk);font-size:22px;font-weight:600;padding:24px;text-align:center}
@@ -102,12 +110,18 @@ th{font-weight:500;color:var(--soft);font-size:14px}
 @media(max-width:820px) and (orientation:portrait),(max-width:560px){
   #ana{top:auto;left:0;width:auto;max-height:66%;padding:18px var(--r) var(--b) var(--l);gap:14px;align-content:start}
   #acik{min-height:44px}
-  .steps button{padding:10px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps button{padding:9px 8px;font-size:15px;gap:6px}
+  .adim button{font-size:14px}
   #bar{grid-template-columns:1fr auto}
   #yonerge{grid-column:1/-1;grid-row:2;padding-top:6px}
 }
 @media(max-height:560px) and (orientation:landscape){
   #ana{align-content:start;gap:12px;padding-top:14px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps button{padding:8px;font-size:15px;gap:4px}
+  .adim button{min-height:60px;padding:6px 4px;gap:2px;font-size:14px}
+  .adim svg{width:24px;height:24px}
   #ana .main{position:sticky;bottom:0;min-height:52px;box-shadow:0 0 0 8px var(--paper)}
   #alt{padding-top:10px;gap:8px}
 }
@@ -140,6 +154,7 @@ th{font-weight:500;color:var(--soft);font-size:14px}
 <dialog id="ayar" aria-labelledby="ayarB">
   <div class="head"><h2 id="ayarB">Ayarlar</h2><button class="sub" data-kapat>Kapat</button></div>
   <section><h3>Elindeki boncuklar</h3><p>Sınıfta gerçekten olan renkleri seç. En az üç renk gerekli.</p><div class="renk" id="renkler"></div></section>
+  <section><h3>Siparişi kim versin?</h3><p>Adları virgülle ayır. Okuldaki kişileri yazarsan öğrenci bilekliği gerçekten götürebilir. Boş bırakırsan hazır adlar gelir.</p><textarea id="adlar" aria-label="Müşteri adları" placeholder="Elif Hanım, Kemal Bey"></textarea></section>
   <section><h3>Bir turda kaç bileklik</h3><div class="segs" id="adet"></div></section>
   <section>
     <label class="tik"><input type="checkbox" id="sekil"> Her rengin şekli de farklı olsun</label>

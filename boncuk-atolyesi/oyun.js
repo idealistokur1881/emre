@@ -19,6 +19,7 @@ const BASAMAK = [
   { ad: 'Üç renk', ornek: 'ABCA?' },
   { ad: 'Ortadaki eksik', ornek: 'AB?BA' },
   { ad: 'Kendi örüntüm', ornek: '?????' },
+  { ad: 'Sipariş', ornek: 'ABCABC' },
 ];
 const ZORLUK = ['Basit', 'Kolay', 'Karmaşık'];
 const ACIKLAMA = [
@@ -34,20 +35,29 @@ const ACIKLAMA = [
   ['İki boncuk seçer, sonra iki kez tekrarlar. Doğru kap parlar; başardıkça ipucu gecikir.',
    'Üç boncuk seçer, sonra iki kez tekrarlar. İpucu 8 saniye sonra gelir.',
    'Dört boncuk seçer, sonra iki kez tekrarlar. İpucu kendiliğinden gelmez.'],
+  ['İki renkli bilekliği karta bakarak dizer, kutular, teslim eder. Karttaki sıra işaretlidir.',
+   'Üç renkli bilekliği karta bakarak dizer, kutular, teslim eder. İpucu 8 saniye sonra gelir.',
+   'Kartta örüntü bir kez durur, üç kez tekrarlar. Fazladan bir renk var, ipucu kendiliğinden gelmez.'],
 ];
 const DIZI = [
   [['AB'], ['AB'], ['AAB', 'ABB', 'AABB']],
   [['ABC'], ['ABC'], ['AABC', 'ABBC', 'ABCB']],
   [['AB'], ['ABC'], ['AAB', 'ABBC', 'AABB']],
+  null,
+  [['AB'], ['ABC'], ['AABC', 'ABBC', 'ABCB', 'AABB']],
 ];
+const MUSTERI = ['Elif Hanım', 'Kemal Bey', 'Zeynep Hanım', 'Murat Bey', 'Ayla Hanım', 'Okan Bey'];
+const PAKET = [['Kutuya koy', 'Bilekliği kutuya koy'], ['Kapağı kapat', 'Kapağı kapat'], ['Kartı tak', 'Kartı kapağa tak'], ['Teslim et', 'Siparişi teslim et']];
 const TEKRAR = 3;                    // MAT1.6: üç tekrardan oluşan örüntü
+const esc = m => String(m).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ADIM = 1.03, KENAR = .75;      // boncuk aralığı, ipin uçta kalan payı
 
 /* ---------- Kayıt: önce bu cihaz, hesap açıksa ayrıca hesap ---------- */
 const oku = (k, y) => { try { return JSON.parse(localStorage.getItem(k)) ?? y; } catch { return y; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const A = Object.assign({ step: 1, diff: 1, colors: ['kirmizi', 'mavi', 'sari', 'yesil'], shape: false, count: 3,
-  tone: true, voice: true, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, fade: [0, 0, 0, 0] }, oku('boncuk.ayar', {}));
+  tone: true, voice: true, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, fade: [], names: [] }, oku('boncuk.ayar', {}));
+A.fade = BASAMAK.map((_, i) => A.fade[i] || 0);
 let B = oku('boncuk.liste', []), temiz = oku('boncuk.temiz', 0), kol = null;
 const ayarYaz = () => yaz('boncuk.ayar', A);
 function bilezikYaz(b) { yaz('boncuk.liste', B); kol?.doc(b.id).set(b).catch(() => {}); }
@@ -96,7 +106,7 @@ try { R3 = new T.WebGLRenderer({ canvas: $('c'), antialias: true }); }
 catch { $('yukle').textContent = 'Bu tarayıcı 3B görüntü açamıyor. Chrome ya da Safari ile dene.'; return; }
 R3.toneMapping = T.NeutralToneMapping; R3.toneMappingExposure = 1.02;
 R3.shadowMap.enabled = true; R3.shadowMap.type = T.PCFShadowMap;
-const cam = new T.PerspectiveCamera(26, 1, .5, 200);
+const cam = new T.PerspectiveCamera(26, 1, 3, 200);
 const pm = new T.PMREMGenerator(R3), ortam = pm.fromScene(new T.RoomEnvironment(), .04).texture;
 const V = (x, y, z) => new T.Vector3(x, y, z), YUK = V(0, 1, 0);
 
@@ -117,6 +127,9 @@ const M = {
   ahsap: new T.MeshStandardMaterial({ map: doku(256, '#b98754', 8, .22, damar), roughness: .6 }),
   kap: new T.MeshPhysicalMaterial({ color: '#dfe3e2', roughness: .35, clearcoat: .5, side: T.DoubleSide }),
   pirinc: new T.MeshStandardMaterial({ color: '#d3a04a', metalness: 1, roughness: .28 }),
+  kagit: new T.MeshStandardMaterial({ color: '#f3f0e7', roughness: .9 }),
+  kutu: new T.MeshStandardMaterial({ color: '#b98350', roughness: .85 }),
+  kurdele: new T.MeshStandardMaterial({ color: '#f3f0e7', roughness: .5 }),
   ip: new T.MeshStandardMaterial({ color: '#4b3a33', roughness: .8 }),
   isik: new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   bos: new T.MeshBasicMaterial({ color: '#e9edee', transparent: true, opacity: .75, toneMapped: false }),
@@ -171,12 +184,42 @@ function serit(y, s0, s1, g, h, mat, kay = 0) {
   const geo = new T.ShapeGeometry(new T.Shape([...a, ...uc(s1, 1), ...b.reverse(), ...uc(s0, -1)])); geo.rotateX(-Math.PI / 2);
   const m = new T.Mesh(geo, mat); m.position.y = h; m.receiveShadow = true; return m;
 }
-function levha(w, d, r, h, mat) {
-  const x = w / 2, y = d / 2, s = new T.Shape();
+function dortgen(w, d, r, s = new T.Shape()) {
+  const x = w / 2, y = d / 2;
   s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
-  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-  const g = new T.ExtrudeGeometry(s, { depth: h - .12, bevelSize: .06, bevelThickness: .06, bevelSegments: 4, curveSegments: 14 });
+  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s;
+}
+function cerceve(w, d, r, kal, h, mat) {
+  const s = dortgen(w, d, r); s.holes.push(dortgen(w - 2 * kal, d - 2 * kal, Math.max(.05, r - kal), new T.Path()));
+  const g = new T.ExtrudeGeometry(s, { depth: h, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 14 }); g.rotateX(-Math.PI / 2);
+  const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+}
+function levha(w, d, r, h, mat) {
+  const g = new T.ExtrudeGeometry(dortgen(w, d, r), { depth: h - .12, bevelSize: .06, bevelThickness: .06, bevelSegments: 4, curveSegments: 14 });
   g.translate(0, 0, -h + .06); const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+}
+const birak3 = g => g.traverse(o => { if (o.isMesh && !BICIM.includes(o.geometry)) o.geometry.dispose(); o.userData.doku?.dispose(); });
+
+/* Sipariş kartı: üstte ad, altında boncukların kendisi basık hâlde. tek: örüntü bir kez, yanında "3 kez" */
+function yazi(metin, w, h, boy) {
+  const c = document.createElement('canvas'), k = 170, g = c.getContext('2d'); c.width = w * k; c.height = h * k;
+  const f = px => g.font = `600 ${px}px Lexend, system-ui, sans-serif`; f(boy * k); const en = g.measureText(metin).width; if (en > c.width) f(boy * k * c.width / en);
+  g.fillStyle = '#14292b'; g.textBaseline = 'middle'; g.fillText(metin, 0, c.height / 2);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false })); m.userData.doku = t; return m;
+}
+function kartKur({ ad, seq, shape, diff }) {
+  const u = seq.length / TEKRAR, tek = diff === 3, d = tek ? seq.slice(0, u) : seq, sp = .88, bant = d.length * sp + .5, ek = tek ? 2.2 : 0, W = Math.max(5.2, bant + ek + .7), H = 2.5, g = new T.Group();
+  const x0 = tek ? -W / 2 + .35 + bant / 2 : 0, y0 = -.44;
+  const b = levha(bant, 1.16, .5, .13, M.oluk); b.position.set(x0, y0, .03); b.castShadow = false;
+  const ip = new T.Mesh(new T.CylinderGeometry(.045, .045, bant - .3, 8), M.ip); ip.rotation.z = Math.PI / 2; ip.position.set(x0, y0, .06);
+  const isim = yazi(ad, W - .8, .85, .58); isim.position.set(0, .7, .03);
+  const halka = new T.Mesh(new T.TorusGeometry(.17, .05, 10, 28), M.pirinc); halka.position.set(0, H / 2 + .13, -.06); halka.castShadow = true;
+  g.add(levha(W, H, .24, .16, M.kagit), b, ip, isim, halka);
+  if (tek) { const k = yazi(TEKRAR + ' kez', 2, .9, .66); k.position.set(W / 2 - 1.2, y0, .03); g.add(k); }
+  const bon = d.map((c, i) => { const m = boncuk(c, shape); m.position.set(x0 + (i - (d.length - 1) / 2) * sp, y0, .07); yonel(m, V(1, 0, 0)); m.scale.set(.26, .84, .84); m.castShadow = false; g.add(m); return m; });
+  const isaret = new T.Mesh(new T.TorusGeometry(.47, .06, 10, 44), M.isik); isaret.visible = false; isaret.position.z = .16; g.add(isaret);
+  return { g, W, H, bon, isaret };
 }
 function sahne() {
   const s = new T.Scene(); s.environment = ortam; s.environmentIntensity = .5; s.background = new T.Color('#1f5257');
@@ -228,8 +271,8 @@ const ekranda = p => { const q = p.clone().project(cam); return [(q.x + 1) / 2 *
 /* ---------- Tezgâh ---------- */
 let tz = null;
 const dikey = () => innerWidth / innerHeight < .85;
-function tezgah({ seq, ok, u, kaplar = [], sekil, grup }) {
-  if (tz) { masaS.remove(tz.g); tz.g.traverse(o => { if (o.isMesh && !o.userData.ortak && !BICIM.includes(o.geometry)) o.geometry.dispose(); }); }
+function tezgah({ seq, ok, u, kaplar = [], sekil, grup, kart }) {
+  if (tz) { masaS.remove(tz.g); birak3(tz.g); }
   const n = seq.length, d = dikey(), y = yol(n, d ? (n > 8 ? 1.15 : .8) : .3), g = new T.Group();
   const bw = 2 * y.W + 1.7, bd = y.D + 3;
   const tepsi = levha(bw + .7, bd + .7, 1.1, .5, M.ahsap); tepsi.rotation.x = -Math.PI / 2; tepsi.position.y = -.12; g.add(tepsi);
@@ -243,10 +286,14 @@ function tezgah({ seq, ok, u, kaplar = [], sekil, grup }) {
   tz = { g, y, ipG, ip, toka, uc, bos, gruplar, bw, bd, boncuk: [], kap: [], k: 0, sekil, isaret: null };
   const is = new T.Mesh(new T.TorusGeometry(.47, .07, 12, 48), M.isik); is.rotation.x = -1; is.visible = false; g.add(is); tz.isaret = is;
   seq.forEach((c, i) => { if (ok[i]) tak(i, c); });
+  if (kart) {
+    const k = tz.kart = kartKur(kart), o = Math.min(1.15, (bw + .7) / k.W), dip = V(0, -.5, -(bd + .7) / 2 - .3), yu = V(0, Math.cos(1), -Math.sin(1)), nok = (x, h) => dip.clone().addScaledVector(yu, h * o).add(V(x * o, 0, 0));
+    k.g.rotation.x = -1; k.g.scale.setScalar(o); k.g.position.copy(nok(0, k.H / 2)); g.add(k.g); k.pts = [nok(-k.W / 2, k.H + .25), nok(k.W / 2, k.H + .25)];
+  }
   /* kaplar */
   const m = kaplar.length;
   if (m) {
-    const c = d && m === 4 ? 2 : m, r = Math.min(d ? 2 : 1.75, (bw + .6) / (c * 2.35)), ara = Math.min(r * 2.9, (bw + .7) / c), z0 = bd / 2 + r + 1.0;
+    const c = d && m === 4 ? 2 : m, r = Math.min(d ? (kart ? 1.75 : 2) : kart ? 1.4 : 1.75, (bw + .6) / (c * 2.35)), ara = Math.min(r * 2.9, (bw + .7) / c), z0 = bd / 2 + r + 1.0;
     kaplar.forEach((renk, i) => {
       const z = z0 + (i / c | 0) * (2 * r + 2.5), k = new T.Group(); k.position.set((i % c - (c - 1) / 2) * ara, -.62, z);
       const pr = [[.0, .06], [.62, .06], [.86, .2], [.98, .46], [1, .5], [.95, .5], [.82, .27], [.6, .14], [0, .13]].map(q => new T.Vector2(q[0] * r, q[1] * r));
@@ -261,7 +308,7 @@ function tezgah({ seq, ok, u, kaplar = [], sekil, grup }) {
       g.add(k); tz.kap.push({ c: renk, g: k, r, hale, mat, tepe: V(k.position.x, .92 * r - .5, z) });
     });
   }
-  nabiz = [is, ...tz.kap.map(k => k.hale)];
+  nabiz = [is, ...tz.kap.map(k => k.hale), ...(tz.kart ? [tz.kart.isaret] : [])];
   masaS.add(g); bicimle(0);
 }
 function tak(i, c) { const b = boncuk(c, tz.sekil); tz.ipG.add(b); tz.boncuk[i] = b; oturt(i); return b; }
@@ -281,13 +328,13 @@ const halkaBoy = () => Math.min(1.35, (tz.bd + .3) / (2 * tz.y.R + 1));
 function tezgahKamera(kutu, aci = 1.0) {
   const x = (tz.bw + .7) / 2, z0 = -(tz.bd + .7) / 2; let x1 = x, z1 = -z0;
   if (tz.kap.length) { const k = tz.kap[0], e = tz.kap.at(-1); z1 = e.g.position.z + k.r * 1.15; x1 = Math.max(x, Math.abs(k.g.position.x) + k.r * 1.15); }
-  const pts = [V(-x, 0, z0), V(x, 0, z0), V(-x1, -.5, z1), V(x1, -.5, z1), V(0, .9, z0 + .5)];
+  const pts = [V(-x, 0, z0), V(x, 0, z0), V(-x1, -.5, z1), V(x1, -.5, z1), V(0, .9, z0 + .5), ...(tz.kart?.pts || [])];
   if (S.ekran === 'bitti') { const h = (tz.y.R + .6) * halkaBoy(); for (const i of [-1, 1]) pts.push(V(0, 1.8 + i * h * Math.sin(.57), .3 - i * h * Math.cos(.57))); }
   sigdir(pts, kutu, aci);
 }
 
 /* ---------- Durum ---------- */
-const S = { ekran: 'ana', set: null, R: null, b: null, vit: false, geri: 'ana' };
+const S = { ekran: 'ana', set: null, R: null, b: null, pk: 0, vit: false, geri: 'ana' };
 let mesgul = false, okuma = 0, ipucuT = 0, sonRenk = '';
 const kar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const rast = a => a[Math.random() * a.length | 0];
@@ -298,26 +345,31 @@ function yeniTur(step = A.step, diff = A.diff) {
     const u = diff + 1, n = u * TEKRAR;
     return { step, diff, u, seq: Array(n).fill(null), ok: Array(n).fill(false), eksik: [...Array(n).keys()], at: 0, kap: havuz.slice(0, diff === 1 ? 3 : 4), shape: A.shape, un: 0, ip: 0, te: 0, hata: 0, yardim: false };
   }
+  const sip = step === 5;
   const harf = rast(DIZI[step - 1][diff - 1]), u = harf.length;
   let birim, dene = 0; do { const h = kar(A.colors); birim = [...harf].map(c => h['ABC'.indexOf(c)]); } while (birim.join() === sonRenk && ++dene < 6);
   sonRenk = birim.join();
   const seq = Array.from({ length: u * TEKRAR }, (_, i) => birim[i % u]), n = seq.length;
   let eksik;
-  if (step < 3) eksik = diff === 1 ? [n - 1] : Array.from({ length: u }, (_, i) => n - u + i);
+  if (sip) eksik = [...Array(n).keys()];
+  else if (step < 3) eksik = diff === 1 ? [n - 1] : Array.from({ length: u }, (_, i) => n - u + i);
   else if (diff === 1) eksik = [u + (Math.random() * u | 0)];
   else if (diff === 2) eksik = [u + (Math.random() * u | 0) - (Math.random() < .5 ? 1 : 0), 2 * u + (Math.random() * (u - 1) | 0)];
   else { const b = u - (Math.random() < .5 ? 1 : 0); eksik = [b, b + 1, b + 2]; }
   const icinde = [...new Set(birim)], disi = havuz.filter(c => !icinde.includes(c)); let kap;
-  if (diff === 1) { const d = seq[eksik[0]]; kap = [d, rast(icinde.filter(c => c !== d))]; }
+  if (diff === 1 && !sip) { const d = seq[eksik[0]]; kap = [d, rast(icinde.filter(c => c !== d))]; }
   else kap = diff === 3 && disi.length ? [...icinde, disi[0]] : icinde;
-  return { step, diff, u, seq, ok: seq.map((_, i) => !eksik.includes(i)), eksik, at: 0, kap: kar(kap), shape: A.shape, un: 0, ip: 0, te: 0, hata: 0, yardim: false };
+  return { step, diff, u, seq, ok: seq.map((_, i) => !eksik.includes(i)), eksik, at: 0, kap: kar(kap), shape: A.shape, un: 0, ip: 0, te: 0, hata: 0, yardim: false, ...(sip && { ad: musteri() }) };
 }
+let sonAd = '';
+function musteri() { const l = A.names.length ? A.names : MUSTERI, d = l.filter(a => a !== sonAd); return sonAd = rast(d.length ? d : l); }
 
 /* ---------- Ekranlar ---------- */
 function ekran(ad) {
   clearTimeout(ipucuT); okuma++; sil(); mesgul = false; S.ekran = ad; S.b = null;
+  if (pk) { masaS.remove(pk.g); birak3(pk.g); pk = null; } if (tz) tz.g.visible = ad !== 'paket';
   $('ana').hidden = $('baslik').hidden = ad !== 'ana'; $('bar').hidden = ad === 'ana'; $('alt').hidden = ad === 'ana' || ad === 'oyun';
-  for (const id of ['bYardim', 'bMola']) $(id).hidden = ad !== 'oyun'; $('bGeri').hidden = true; $('mola').hidden = true;
+  $('bYardim').hidden = ad !== 'oyun'; $('bMola').hidden = ad !== 'oyun' && ad !== 'paket'; $('bGeri').hidden = true; $('mola').hidden = true;
   $('kaplar').innerHTML = $('halkalar').innerHTML = ''; $('cizelge').style.visibility = S.set && ad !== 'ana' ? '' : 'hidden';
 }
 const kutu = () => {
@@ -334,27 +386,37 @@ function ana() {
   $('zorluk').innerHTML = ZORLUK.map((z, i) => `<button data-z="${i + 1}" aria-pressed="${A.diff === i + 1}">${z}</button>`).join('');
   $('acik').textContent = ACIKLAMA[A.step - 1][A.diff - 1];
   const t = yeniTur(); if (A.step === 4) t.seq = t.seq.map((_, i) => t.kap[i % t.u % t.kap.length]), t.ok = t.seq.map((_, i) => i < t.u);
-  tezgah({ ...t, kaplar: [], sekil: A.shape }); tezgahKamera(kutu());
+  tezgah({ ...t, kaplar: [], sekil: A.shape, kart: t.step === 5 && t }); tezgahKamera(kutu());
 }
 $('basamak').onclick = e => { const b = e.target.closest('button'); if (b) { A.step = +b.dataset.s; ayarYaz(); ana(); $('basamak').children[A.step - 1].focus({ preventScroll: true }); } };
 $('zorluk').onclick = e => { const b = e.target.closest('button'); if (b) { A.diff = +b.dataset.z; ayarYaz(); ana(); $('zorluk').children[A.diff - 1].focus({ preventScroll: true }); } };
 
-function basla() { sesAc(); S.set = { i: 0, n: A.count }; tur(); }
+function basla() { sesAc(); S.set = { i: 0, n: A.count, sip: A.step === 5 }; tur(); }
 function tur(R) {
   S.R = R || yeniTur(); ekran('oyun'); aktif = masaS; cizelge();
-  R = S.R; tezgah({ seq: R.seq, ok: R.ok, u: R.u, kaplar: R.kap, sekil: R.shape, grup: R.diff === 1 || R.step === 4 });
+  R = S.R; tezgah({ seq: R.seq, ok: R.ok, u: R.u, kaplar: R.kap, sekil: R.shape, grup: R.diff === 1 || R.step >= 4, kart: R.step === 5 && R });
   soru(); yerles(); kapDugme();
-  const oku1 = R.ok.some(Boolean) && R.diff < 3; mesgul = false;
+  const oku1 = (R.step === 5 || R.ok.some(Boolean)) && R.diff < 3; mesgul = false;
   (async () => { await bekle(500); if (oku1) await dizOku(); ipucuKur(); })();
 }
+function soruMetni() {
+  const { step, at, u, diff } = S.R;
+  if (step === 5) return diff === 3 ? `Karttakini ${TEKRAR} kez diz` : 'Karttaki gibi diz';
+  if (step === 4) return at < u ? `Örüntünü seç: ${u} boncuk` : 'Şimdi aynısını tekrarla';
+  return step === 3 ? 'Eksik boncuk hangisi?' : 'Sırada hangi boncuk var?';
+}
 function soru() {
-  const { step, at, u, diff } = S.R; const kur = step === 4 && at < u;
-  yonerge(kur ? `Örüntünü seç: ${u} boncuk` : step === 4 ? 'Şimdi aynısını tekrarla' : step === 3 ? 'Eksik boncuk hangisi?' : 'Sırada hangi boncuk var?', at === 0 || (step === 4 && at === u));
+  const { step, at, u } = S.R, kur = step === 4 && at < u;
+  yonerge(soruMetni(), step !== 5 && (at === 0 || (step === 4 && at === u)));
+  if (step === 5 && at === 0) soyle(`${S.R.ad} bir bileklik istiyor. ${soruMetni()}`);
   $('bGeri').hidden = !(kur && at > 0); isaretle();
 }
-function isaretle() { const i = S.R.eksik[S.R.at], o = tz.isaret; if (i === undefined) { o.visible = false; } else { const { p } = tz.y.kavis(tz.y.yer(i)); o.position.set(p.x, .5, p.z); o.visible = true; } kirli = true; }
+function isaretle() { const i = S.R.eksik[S.R.at], o = tz.isaret; if (i === undefined) { o.visible = false; } else { const { p } = tz.y.kavis(tz.y.yer(i)); o.position.set(p.x, .5, p.z); o.visible = true; } kartIsaretle(); kirli = true; }
+/* Kartta sıradaki boncuğu göster: Basit'te hep, ötekilerde ipucuyla */
+function kartIsaretle() { const k = tz.kart, R = S.R; if (!k || !R) return; const i = R.eksik[R.at], b = k.bon[R.diff === 3 ? i % R.u : i]; k.isaret.visible = !!b && (R.diff === 1 || R.yardim); if (b) { k.isaret.position.x = b.position.x; k.isaret.position.y = b.position.y; } kirli = true; }
 function yerles() {
   if (S.ekran === 'vitrin') { sigdir(vt.pts, kutu(), .1); halkaDugme(); return; }
+  if (S.ekran === 'paket') { sigdir(pk.pts, kutu(), .95); paketDugme(); return; }
   tezgahKamera(kutu(), S.ekran === 'gercek' ? 1.5 : 1.0);
 }
 function kapDugme() {
@@ -368,7 +430,12 @@ function kapDugme() {
 
 /* Örüntüyü baştan sona "oku": boncuklar sırayla kalkar, her rengin kendi sesi var */
 async function dizOku() {
-  const no = ++okuma, R = S.R, son = R.step === 3 ? R.seq.length : R.ok.lastIndexOf(true) + 1;
+  const no = ++okuma, R = S.R;
+  if (R.step === 5) {
+    for (const [i, b] of tz.kart.bon.entries()) { if (no !== okuma) return; ton(R.seq[i]); anim(330, t => { const h = Math.sin(Math.PI * t); b.position.z = .07 + h * .2; b.scale.set(.26, .84 + h * .12, .84 + h * .12); }, duz); await bekle(tz.kart.bon.length > 7 ? 330 : 400); }
+    return bekle(150);
+  }
+  const son = R.step === 3 ? R.seq.length : R.ok.lastIndexOf(true) + 1;
   for (let i = 0; i < son; i++) {
     if (no !== okuma) return;
     if (R.ok[i]) { zipla(i); ton(R.seq[i]); }
@@ -385,7 +452,7 @@ function ipucuKur() {
   if (sn >= 0) ipucuT = setTimeout(parlat, sn * 1000);
 }
 function parlat(sonuk) {
-  const R = S.R, d = R.seq[R.eksik[R.at]]; if (S.ekran !== 'oyun' || !d) return; R.yardim = true;
+  const R = S.R, d = R.seq[R.eksik[R.at]]; if (S.ekran !== 'oyun' || !d) return; R.yardim = true; kartIsaretle();
   tz.kap.forEach((k, i) => { k.hale.visible = k.c === d; if (sonuk === true && k.c !== d) { k.mat.transparent = true; k.mat.opacity = .22; k.mat.needsUpdate = true; $('kaplar').querySelectorAll(`[data-i="${i}"]`)[1].classList.add('off'); } }); kirli = true;
 }
 function sondur() { clearTimeout(ipucuT); tz.kap.forEach(k => { k.hale.visible = false; k.mat.opacity = 1; k.mat.transparent = false; k.mat.needsUpdate = true; }); $('kaplar').querySelectorAll('.off').forEach(e => e.classList.remove('off')); kirli = true; }
@@ -413,14 +480,14 @@ async function sec(renk, nerden) {
     /* Yanlış: boncuk yarı yoldan sakince kabına döner. Ses, çarpı, kırmızı yok. */
     await anim(420, x => uc(x * .55, 1.1)); await anim(480, x => uc(.55 * (1 - x), 1.1)); tz.ipG.remove(b);
     R.hata++; if (R.diff === 1) { A.fade[R.step - 1] = Math.max(0, A.fade[R.step - 1] - 1); ayarYaz(); }
-    mesgul = false; yonerge('Diziye bir daha bakalım', true); await yardimEt(R.hata > 1);
+    mesgul = false; yonerge(R.step === 5 ? 'Karta bir daha bakalım' : 'Diziye bir daha bakalım', true); await yardimEt(R.hata > 1);
   }
 }
 async function yardimEt(tam) {
   const R = S.R; if (R.step === 4 && R.at < R.u) return soru();
-  R.yardim = true; clearTimeout(ipucuT); tz.gruplar.visible = true; const no = okuma + 1; await dizOku(); if (no !== okuma || S.ekran !== 'oyun') return;
+  R.yardim = true; clearTimeout(ipucuT); tz.gruplar.visible = true; kartIsaretle(); const no = okuma + 1; await dizOku(); if (no !== okuma || S.ekran !== 'oyun') return;
   if (!$('mola').hidden) return;
-  yonerge(R.step === 3 ? 'Eksik boncuk hangisi?' : R.step === 4 ? 'Şimdi aynısını tekrarla' : 'Sırada hangi boncuk var?'); parlat(tam);
+  yonerge(soruMetni()); parlat(tam);
 }
 $('bYardim').onclick = () => { if (mesgul) return; sesAc(); yardimEt(S.R.yardim); };
 $('bGeri').onclick = () => { const R = S.R; if (mesgul || R.at === 0) return; R.at--; const i = R.eksik[R.at]; R.ok[i] = false; tz.ipG.remove(tz.boncuk[i]); delete tz.boncuk[i]; tz.bos[i].visible = true; soru(); };
@@ -442,8 +509,13 @@ $('kaplar').addEventListener('pointerup', birak); $('kaplar').addEventListener('
 $('kaplar').addEventListener('click', e => { const b = e.target.closest('button'); if (b && performance.now() - tiklama > 250) sec(tz.kap[+b.dataset.i].c); });
 
 async function bitir() {
-  const R = S.R, b = { id: 'b' + Date.now().toString(36) + (Math.random() * 1296 | 0).toString(36), t: Date.now(), step: R.step, diff: R.diff, seq: [...R.seq], shape: R.shape, un: R.un, ip: R.ip, te: R.te, real: false };
+  const R = S.R, b = { id: 'b' + Date.now().toString(36) + (Math.random() * 1296 | 0).toString(36), t: Date.now(), step: R.step, diff: R.diff, seq: [...R.seq], shape: R.shape, un: R.un, ip: R.ip, te: R.te, real: false, ...(R.ad && { ad: R.ad }) };
   B.push(b); bilezikYaz(b); await bekle(350);
+  if (R.step === 5) {
+    mesgul = true; $('bYardim').hidden = $('bMola').hidden = true; tz.isaret.visible = tz.gruplar.visible = false; yonerge('Bileklik hazır', true);
+    if (A.calm) bicimle(1); else await anim(1200, bicimle);
+    await bekle(900); S.R = null; return paket(b.id, 0);
+  }
   ekran('bitti'); S.b = b.id; S.R = null; bittiGoster(true);
 }
 async function bittiGoster(canli) {
@@ -457,9 +529,57 @@ async function bittiGoster(canli) {
   const q = g.quaternion.clone(), d = new T.Quaternion(); await anim(5200, t => g.quaternion.copy(q).multiply(d.setFromAxisAngle(YUK, -Math.PI * 2 * t)));
 }
 
+/* Paketleme: hep aynı dört adım, sıra ekranda durur, yalnız sıradaki açık */
+let pk = null;
+const SIMGE = [
+  '<circle cx="16" cy="7" r="4.5"/><path d="M16 13v5m-3-2.5 3 3 3-3M5 19v9h22v-9"/>',
+  '<path d="M4 9h24v5H4zM6 18v10h20V18"/>',
+  '<path d="M4 11h24v17H4zM9 16h14v7H9zM16 11V4"/>',
+  '<path d="M3 11h14v14H3zM3 16h14M21 18h9m-4-4 4 4-4 4"/>',
+];
+const TAMAM = '<path d="m6 17 7 7L27 9"/>', svg = i => `<svg viewBox="0 0 32 32" aria-hidden="true">${i}</svg>`;
+function paket(id, k = 0) {
+  const b = B.find(x => x.id === id); if (!b) return ana();
+  ekran('paket'); S.b = id; S.pk = k; aktif = masaS; cizelge();
+  const d = dikey(), g = new T.Group(), M0 = -.62, dizi = d ? 0 : innerWidth / Math.max(120, innerHeight - 200) > 2.1 ? 1 : 2;
+  const P = [[[-2.2, -1.2], [2.2, -1.2], [0, -4.6], [0, 3.4]], [[-6.6, 0], [-2.3, 0], [2.2, 0], [6.8, 0]], [[-4.4, -2.4], [0, -2.4], [4.4, -2.4], [0, 2.7]]][dizi], [kx, kz] = P[3];
+  const kutuG = new T.Group(), taban = levha(3.5, 3.5, .5, .2, M.kutu), minder = levha(3.1, 3.1, .34, .3, M.kece); taban.rotation.x = minder.rotation.x = -Math.PI / 2; taban.position.y = .2; minder.position.y = .45;
+  kutuG.add(taban, minder, cerceve(3.6, 3.6, .55, .17, 1.05, M.kutu)); kutuG.position.set(kx, M0, kz);
+  const kapak = new T.Group(), ust = levha(3.8, 3.8, .6, .5, M.kutu), serit1 = new T.Mesh(new T.BoxGeometry(3.95, .55, .42), M.kurdele); ust.rotation.x = -Math.PI / 2; ust.position.y = .5; serit1.position.set(0, .255, -1.1); serit1.castShadow = serit1.receiveShadow = true; kapak.add(ust, serit1);
+  for (const i of [-1, 1]) { const f = new T.Mesh(new T.TorusGeometry(.3, .1, 12, 28), M.kurdele); f.scale.set(1.25, .8, 1.6); f.rotation.set(-1.1, 0, i * .35); f.position.set(i * .38, .68, -1.1); f.castShadow = true; kapak.add(f); }
+  { const f = new T.Mesh(new T.SphereGeometry(.17, 18, 12), M.kurdele); f.position.set(0, .68, -1.1); f.castShadow = true; kapak.add(f); }
+  const { g: halka, R } = halkaIc(b), hs = 1.4 / (R + .5); halka.scale.setScalar(hs);
+  const kt = kartKur(b), ks = 3.45 / kt.W; kt.g.scale.setScalar(ks);
+  const n = [
+    { g: halka, a: V(P[0][0], M0 + .5 * hs, P[0][1]), b: V(kx, M0 + .45 + .5 * hs, kz), r: [0, 0], w: 3.3, h: 3.3 },
+    { g: kapak, a: V(P[1][0], M0, P[1][1]), b: V(kx, .22, kz), r: [0, 0], w: 4.4, h: 4.4 },
+    { g: kt.g, a: V(P[2][0], M0 + Math.cos(1) * kt.H * ks / 2 + .06, P[2][1]), b: V(kx, .83, kz + .5), r: [-1, -Math.PI / 2], w: 3.9, h: 2.1 },
+    { g: kutuG, a: V(kx, M0, kz), w: 4.3, h: 4.3 },
+  ];
+  n.forEach((o, i) => { g.add(o.g); if (i < 3) koy(o, i < k ? 1 : 0, 0); o.cer = cerceve(o.w, o.h, .7, .1, .02, M.isik); o.cer.castShadow = false; o.cer.position.set(o.a.x, M0 + .02, o.a.z); o.cer.visible = false; g.add(o.cer); });
+  const [x0, x, z0, z1] = [[-4.5, 4.5, -5.8, 5.7], [-8.4, 9.1, -2.2, 2.3], [-6.4, 6.4, -4.6, 5]][dizi];
+  pk = { g, n, pts: [V(x0, M0, z0), V(x, M0, z0), V(x0, M0, z1), V(x, M0, z1), V(0, 1, z0 + .5)] }; nabiz = n.map(o => o.cer); masaS.add(g); paketCiz();
+}
+function koy(o, t, h) { o.g.position.lerpVectors(o.a, o.b, t); o.g.position.y += Math.sin(Math.PI * t) * h; o.g.rotation.x = o.r[0] + (o.r[1] - o.r[0]) * t; }
+function paketCiz() {
+  const k = S.pk, odak = $('alt').contains(document.activeElement); yonerge(PAKET[k][1], true);
+  $('alt').innerHTML = `<div class="adim">${PAKET.map(([a], i) => `<button data-git="adim" class="${i < k ? 'ok' : ''}" ${i === k ? 'aria-current="step"' : 'disabled'}>${svg(i < k ? TAMAM : SIMGE[i])}<span>${a}</span></button>`).join('')}</div>`;
+  pk.n.forEach((o, i) => o.cer.visible = i === k); yerles(); if (odak) $('alt').querySelector('[aria-current]').focus();
+}
+function paketDugme() {
+  const o = pk.n[S.pk], [x, y] = ekranda(o.g.position), [x1] = ekranda(o.g.position.clone().add(V(o.w / 2, 0, 0))), r = Math.max(30, x1 - x);
+  $('halkalar').innerHTML = `<button aria-label="${PAKET[S.pk][0]}" data-git="adim"></button>`; Object.assign($('halkalar').firstChild.style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px' });
+}
+async function paketAdim() {
+  if (mesgul || S.ekran !== 'paket') return; mesgul = true; const k = S.pk, o = pk.n[k], b = B.find(x => x.id === S.b); o.cer.visible = false;
+  if (k < 3) await anim(A.calm ? 350 : 850, t => koy(o, t, A.calm ? .5 : 2));
+  else { const x = pk.n.map(q => q.g.position.x); ton(b.seq[0], .16); await anim(A.calm ? 500 : 1100, t => pk.n.forEach((q, i) => q.g.position.x = x[i] + t * 22), t => t * t); return vitrin(true); }
+  ton(b.seq[k], .16); S.pk++; mesgul = false; paketCiz();
+}
+
 /* Gerçek boncuk ekranı: tepeden, dümdüz model */
 function gercek(id, geri) {
-  const b = B.find(x => x.id === id); if (!b) return ana(); ekran('gercek'); S.b = id; S.geri = geri; aktif = masaS; cizelge(geri === 'as');
+  const b = B.find(x => x.id === id); if (!b) return ana(); ekran('gercek'); S.b = id; S.geri = geri; aktif = masaS; cizelge(true);
   yonerge('Şimdi aynısını elinle diz', true);
   const say = {}; b.seq.forEach(c => say[c] = (say[c] || 0) + 1);
   $('alt').innerHTML = `<div id="malzeme">${Object.entries(say).map(([c, n]) => `<span><i style="--c:${RENK[c].hex}"></i>${n} ${RENK[c].ad}</span>`).join('')}</div><div class="btns"><button class="main" data-git="dizdim">Dizdim</button><button class="sub" data-git="${geri}">Şimdi değil</button></div>`;
@@ -469,23 +589,27 @@ function gercek(id, geri) {
 /* ---------- Vitrin ---------- */
 let vt = null, sayfa = 0;
 const TIK = (() => { const s = new T.Shape(); [[-.36, .02], [-.24, .14], [-.1, 0], [.24, .34], [.36, .22], [-.1, -.24]].forEach((q, i) => i ? s.lineTo(...q) : s.moveTo(...q)); return new T.ExtrudeGeometry(s, { depth: .06, bevelSize: .025, bevelThickness: .03, bevelSegments: 3 }); })();
-function halkaKur(b) {
-  const g = new T.Group(), y = yol(b.seq.length, .3), n = b.seq.length; g.rotation.x = Math.PI / 2;
+function halkaIc(b) {
+  const g = new T.Group(), y = yol(b.seq.length, .3);
   const ip = new T.Mesh(new T.TorusGeometry(y.R, .06, 8, 90), M.ip); ip.rotation.x = Math.PI / 2; ip.castShadow = true; g.add(ip);
   b.seq.forEach((c, i) => { const m = boncuk(c, b.shape), q = y.halka(y.yer(i)); m.position.copy(q.p); yonel(m, q.t); g.add(m); });
-  const d = new T.Group(); d.add(g); d.scale.setScalar(1.22 / (y.R + .5)); d.userData.R = 1.22; g.position.y = -y.R + .02; return d;
+  return { g, R: y.R };
+}
+function halkaKur(b) {
+  if (b.step === 5) { const k = kartKur(b), d = new T.Group(), o = 2.8 / k.W; k.g.scale.setScalar(o); k.g.position.y = -(k.H / 2 + .13) * o - .06; d.add(k.g); d.userData.alt = -k.H * o - .75; return d; }
+  const { g, R } = halkaIc(b); g.rotation.x = Math.PI / 2;
+  const d = new T.Group(); d.add(g); d.scale.setScalar(1.22 / (R + .5)); d.userData.alt = -1.35; g.position.y = -R + .02; return d;
 }
 function vitrin(yeni) {
   ekran('vitrin'); S.vit = !!yeni; aktif = vitS; cizelge(true);
-  const bitti = S.set && S.set.i + 1 >= S.set.n;
-  yonerge(!B.length ? 'Vitrin boş' : bitti ? `${S.set.n} bileklik bitti. Eline sağlık!` : 'Vitrinin', yeni || bitti);
-  if (vt) vitS.remove(vt.g);
-  const alt = document.createElement('div'); alt.className = 'btns';
+  const bitti = S.set && S.set.i + 1 >= S.set.n, sip = S.set?.sip;
+  yonerge(!B.length ? 'Vitrin boş' : bitti ? `${S.set.n} ${sip ? 'sipariş teslim edildi' : 'bileklik bitti'}. Eline sağlık!` : yeni && sip ? 'Sipariş teslim edildi' : 'Vitrinin', yeni || bitti);
+  if (vt) { vitS.remove(vt.g); birak3(vt.g); }
   const dg = (git, ad, cls = 'sub') => `<button class="${cls}" data-git="${git}">${ad}</button>`;
   $('alt').innerHTML = B.length ? '<div class="btns"></div>' : '<p>İlk bileklik bitince buraya asılacak.</p><div class="btns"></div>';
   const oran = innerWidth / Math.max(200, innerHeight - 210), [c, r] = oran > 1.25 ? [4, 2] : oran > .8 ? [3, 2] : [2, 3], bas = c * r, sf = Math.max(1, Math.ceil(B.length / bas));
   if (yeni) sayfa = sf - 1; sayfa = Math.min(Math.max(0, sayfa), sf - 1);
-  $('alt').querySelector('.btns').innerHTML = (sayfa ? dg('once', 'Önceki') : '') + (S.set && !bitti ? dg('sonraki', 'Sonraki bileklik', 'main') : S.set ? dg('ana', 'Bitir', 'main') + dg('tekrar', 'Bir tur daha') : dg('ana', 'Ana ekran', 'main')) + (sayfa < sf - 1 ? dg('sonra', 'Sonrakiler') : '');
+  $('alt').querySelector('.btns').innerHTML = (sayfa ? dg('once', 'Önceki') : '') + (S.set && !bitti ? dg('sonraki', sip ? 'Sonraki sipariş' : 'Sonraki bileklik', 'main') : S.set ? dg('ana', 'Bitir', 'main') + dg('tekrar', 'Bir tur daha') : dg('ana', 'Ana ekran', 'main')) + (yeni && sip ? dg('gercekson', 'Gerçek boncukla diz') : '') + (sayfa < sf - 1 ? dg('sonra', 'Sonrakiler') : '');
   const H = 3.25, g = new T.Group(), cer = levha(c * H + 1.3, r * H + 1.3, .5, .5, M.ahsap), pano = levha(c * H + .5, r * H + .5, .25, .3, M.kece); cer.position.z = -.3; pano.position.z = -.12; g.add(cer, pano);
   vt = { g, halka: [], pts: [-1, 1].flatMap(a => [-1, 1].map(b => V(a * (c * H + 1.4) / 2, b * (r * H + 1.4) / 2, 0))) };
   for (let i = 0; i < bas; i++) {
@@ -494,21 +618,23 @@ function vitrin(yeni) {
     const ba = new T.Mesh(new T.SphereGeometry(.13, 20, 14), M.pirinc); ba.position.set(x, y, .54); ba.castShadow = true; g.add(cv, ba);
     const b = B[sayfa * bas + i]; if (!b) continue;
     const h = halkaKur(b); h.position.set(x, y - .07, .3); g.add(h); vt.halka.push({ b, h });
-    if (b.real) { const e = new T.Mesh(TIK, M.pirinc); e.position.set(x, y - 1.35, .12); e.castShadow = true; g.add(e); } /* gerçeği de dizildi */
+    if (b.real) { const e = new T.Mesh(TIK, M.pirinc); e.position.set(x, y + h.userData.alt, .12); e.castShadow = true; g.add(e); } /* gerçeği de dizildi */
   }
   vitS.add(g); yerles();
   const s = yeni && vt.halka.at(-1);
   if (s) { const { x, y } = s.h.position, o = s.h.scale.x; ton(s.b.seq[0], .12); if (!A.calm) anim(1100, t => { s.h.position.set(x, y + (1 - t) * .5, .3 + (1 - t) * 3); s.h.scale.setScalar(o * (1 + (1 - t) * .3)); s.h.rotation.z = Math.sin(t * Math.PI * 2) * .08 * (1 - t); }); }
 }
 function halkaDugme() {
-  $('halkalar').innerHTML = vt.halka.map((q, i) => `<button data-i="${i}" aria-label="Bileklik: ${q.b.seq.map(c => RENK[c].ad).join(', ')}${q.b.real ? '. Gerçeği de dizildi' : ''}"></button>`).join('');
+  $('halkalar').innerHTML = vt.halka.map((q, i) => `<button data-i="${i}" aria-label="${q.b.ad ? esc(q.b.ad) + ' siparişi' : 'Bileklik'}: ${q.b.seq.map(c => RENK[c].ad).join(', ')}${q.b.real ? '. Gerçeği de dizildi' : ''}"></button>`).join('');
   vt.halka.forEach((q, i) => { const m = q.h.position.clone(); m.y -= 1.05; const [x, y] = ekranda(m), r = Math.abs(ekranda(m.clone().setX(m.x + 1.3))[0] - x); Object.assign($('halkalar').children[i].style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px' }); });
 }
-$('halkalar').onclick = e => { const b = e.target.closest('button'); if (b) { sesAc(); gercek(vt.halka[+b.dataset.i].b.id, 'vitrin'); } };
+$('halkalar').onclick = e => { const b = e.target.closest('button'); if (S.ekran === 'paket') { sesAc(); paketAdim(); } else if (b) { sesAc(); gercek(vt.halka[+b.dataset.i].b.id, 'vitrin'); } };
 $('alt').onclick = e => {
   const g = e.target.closest('[data-git]')?.dataset.git; if (!g) return; sesAc(); const id = S.b;
   if (g === 'as') vitrin(true);
   else if (g === 'gercek') gercek(id, 'as');
+  else if (g === 'adim') paketAdim();
+  else if (g === 'gercekson') gercek(B.at(-1).id, 'vitrin');
   else if (g === 'vitrin') vitrin();
   else if (g === 'dizdim') { const b = B.find(x => x.id === id), y = S.geri === 'as'; b.real = true; bilezikYaz(b); vitrin(y); }
   else if (g === 'sonraki') { S.set.i++; tur(); }
@@ -530,24 +656,25 @@ function adetCiz() { $('adet').innerHTML = [1, 3, 5].map(n => `<button data-n="$
 $('adet').onclick = e => { const b = e.target.closest('button'); if (b) { A.count = +b.dataset.n; ayarYaz(); adetCiz(); } };
 $('bAyar').onclick = () => {
   $('renkler').innerHTML = Object.entries(RENK).map(([k, r]) => `<label><input type="checkbox" id="r-${k}" value="${k}" ${A.colors.includes(k) ? 'checked' : ''}><span><i style="--c:${r.hex}"></i>${r.ad}</span></label>`).join('');
-  adetCiz(); $('sekil').checked = A.shape; $('ton').checked = A.tone; $('konus').checked = A.voice; $('sakin').checked = A.calm; $('bSil').textContent = 'Vitrini boşalt'; sesBul(); $('ayar').showModal();
+  adetCiz(); $('adlar').value = A.names.join(', '); $('sekil').checked = A.shape; $('ton').checked = A.tone; $('konus').checked = A.voice; $('sakin').checked = A.calm; $('bSil').textContent = 'Vitrini boşalt'; sesBul(); $('ayar').showModal();
 };
 $('renkler').onchange = e => { const c = [...$('renkler').querySelectorAll(':checked')].map(i => i.value); if (c.length < 3) { e.target.checked = true; return; } A.colors = c; ayarYaz(); };
+$('adlar').oninput = e => { A.names = [...new Set(e.target.value.split(/[,\n]/).map(a => a.trim().slice(0, 24)).filter(Boolean))].slice(0, 20); ayarYaz(); };
 for (const [id, k] of [['sekil', 'shape'], ['ton', 'tone'], ['konus', 'voice'], ['sakin', 'calm']]) $(id).onchange = e => { A[k] = e.target.checked; ayarYaz(); };
 $('bSil').onclick = e => {
   if (e.target.textContent !== 'Evet, hepsini sil') { e.target.textContent = 'Evet, hepsini sil'; return; }
-  const eski = B; B = []; temiz = Date.now(); A.fade = [0, 0, 0, 0]; ayarYaz(); yaz('boncuk.liste', B); yaz('boncuk.temiz', temiz);
+  const eski = B; B = []; temiz = Date.now(); A.fade = BASAMAK.map(() => 0); ayarYaz(); yaz('boncuk.liste', B); yaz('boncuk.temiz', temiz);
   if (kol) { kol.doc('temiz').set({ id: 'temiz', t: temiz }).catch(() => {}); eski.forEach(b => kol.doc(b.id).delete().catch(() => {})); }
   e.target.textContent = 'Boşaltıldı';
 };
 function ozet() {
-  const s = []; for (let a = 1; a <= 4; a++) for (let z = 1; z <= 3; z++) { const l = B.filter(b => b.step === a && b.diff === z); if (!l.length) continue; const t = k => l.reduce((x, b) => x + b[k], 0), n = t('un') + t('ip') + t('te') || 1; s.push({ a, z, n: l.length, un: Math.round(t('un') / n * 100), ip: Math.round(t('ip') / n * 100), te: Math.round(t('te') / n * 100), real: l.filter(b => b.real).length }); } return s;
+  const s = []; for (let a = 1; a <= BASAMAK.length; a++) for (let z = 1; z <= 3; z++) { const l = B.filter(b => b.step === a && b.diff === z); if (!l.length) continue; const t = k => l.reduce((x, b) => x + b[k], 0), n = t('un') + t('ip') + t('te') || 1; s.push({ a, z, n: l.length, un: Math.round(t('un') / n * 100), ip: Math.round(t('ip') / n * 100), te: Math.round(t('te') / n * 100), real: l.filter(b => b.real).length }); } return s;
 }
 $('bKayit').onclick = () => {
   const o = ozet(); $('kopya').hidden = true; $('bKopya').textContent = 'Kaydı kopyala'; $('bKopya').hidden = !o.length;
   $('tablo').innerHTML = o.length ? `<table><thead><tr><th>Basamak</th><th>Bileklik</th><th>Yardımsız</th><th>İpuçlu</th><th>Tekrar</th></tr></thead><tbody>${o.map(r => `<tr><td>${BASAMAK[r.a - 1].ad}, ${ZORLUK[r.z - 1].toLocaleLowerCase('tr')}</td><td>${r.n}</td><td>%${r.un}</td><td>%${r.ip}</td><td>%${r.te}</td></tr>`).join('')}</tbody></table>` : '<p>Henüz kayıt yok. İlk bileklik bitince burada görünür.</p>';
   const son = B.slice(-3), ayni = son.length === 3 && son.every(b => b.step === son[0].step && b.diff === son[0].diff && !b.ip && !b.te && b.un), { step, diff } = son[0] || {};
-  $('oneri').textContent = ayni ? (diff < 3 ? `Son üç bileklik yardımsız bitti. Sıradaki deneme: ${BASAMAK[step - 1].ad}, ${ZORLUK[diff].toLocaleLowerCase('tr')}.` : step < 4 ? `Son üç bileklik yardımsız bitti. Sıradaki deneme: ${BASAMAK[step].ad}, basit.` : 'Son üç bileklik yardımsız bitti. Bütün basamaklar tamam.') : '';
+  $('oneri').textContent = ayni ? (diff < 3 ? `Son üç bileklik yardımsız bitti. Sıradaki deneme: ${BASAMAK[step - 1].ad}, ${ZORLUK[diff].toLocaleLowerCase('tr')}.` : step < BASAMAK.length ? `Son üç bileklik yardımsız bitti. Sıradaki deneme: ${BASAMAK[step].ad}, basit.` : 'Son üç bileklik yardımsız bitti. Bütün basamaklar tamam.') : '';
   $('kayit').showModal();
 };
 $('bKopya').onclick = async () => {
@@ -559,7 +686,7 @@ $('bKopya').onclick = async () => {
 let bt = 0, eskiDik = dikey();
 function boyut() {
   R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R3.setSize(innerWidth, innerHeight, false); const d = dikey(), degisti = d !== eskiDik; eskiDik = d;
-  if (S.ekran === 'ana') return ana(); if (S.ekran === 'vitrin') return vitrin(); if (S.ekran === 'gercek') return gercek(S.b, S.geri);
+  if (S.ekran === 'ana') return ana(); if (S.ekran === 'vitrin') return vitrin(); if (S.ekran === 'gercek') return gercek(S.b, S.geri); if (S.ekran === 'paket') return paket(S.b, S.pk);
   if (S.ekran === 'oyun') { if (degisti && !mesgul) tur(S.R); else { yerles(); kapDugme(); } return; }
   yerles();
 }
@@ -568,12 +695,12 @@ function kur(d) {
   $('yukle').hidden = true; R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R3.setSize(innerWidth, innerHeight, false);
   if (d?.ekran && d.ekran !== 'ana') {
     S.set = d.set; S.geri = d.geri;
-    if (d.ekran === 'oyun' && d.R) tur(d.R); else if (d.ekran === 'gercek') gercek(d.b, d.geri); else if (d.ekran === 'bitti' || d.ekran === 'vitrin') vitrin(); else ana();
+    if (d.ekran === 'oyun' && d.R && d.R.at < d.R.eksik.length) tur(d.R); else if (d.ekran === 'paket') paket(d.b, d.pk); else if (d.ekran === 'gercek') gercek(d.b, d.geri); else if (d.ekran === 'bitti' || d.ekran === 'vitrin') vitrin(); else ana();
   } else ana();
   requestAnimationFrame(don); esitle().catch(() => {});
 }
-window.claude?.hot?.snapshot?.(() => ({ ekran: S.ekran, set: S.set, R: S.R, b: S.b, geri: S.geri }));
-const baslat = d => (document.fonts?.ready || Promise.resolve()).then(() => kur(d));
+window.claude?.hot?.snapshot?.(() => ({ ekran: S.ekran, set: S.set, R: S.R, b: S.b, pk: S.pk, geri: S.geri }));
+const baslat = d => Promise.resolve(document.fonts?.load('600 40px Lexend', 'Aışğİ')).catch(() => {}).then(() => document.fonts?.ready).then(() => kur(d));
 window.claude?.hot?.ready ? window.claude.hot.ready(baslat) : baslat(window.claude?.hot?.data ?? {});
 window.__boncuk = { S, A, liste: () => B, yeniTur }; // deneme betikleri için
 })();
